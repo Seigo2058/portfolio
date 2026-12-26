@@ -1,6 +1,5 @@
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from 'react'
 import clsx from 'clsx'
-import Icon from './Icon'
 import { rescroll } from '../../lib/router'
 
 export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
@@ -49,26 +48,5 @@ export default function Link({
       {children}
       {external && <span className="sr-only">(新しいタブで開きます)</span>}
     </a>
-  )
-}
-
-export function ArrowLink({ children, ...props }: LinkProps) {
-  return (
-    <Link
-      variant="plain"
-      {...props}
-      className={clsx(
-        'group inline-flex items-center gap-2 font-medium text-accent',
-        props.className,
-      )}
-    >
-      <span className="border-b border-transparent group-hover:border-current transition-colors">
-        {children}
-      </span>
-      <Icon
-        name={props.external ? 'arrow-up-right' : 'arrow-right'}
-        className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-0.5"
-      />
-    </Link>
   )
 }

@@ -10,9 +10,9 @@ type HeadingProps = {
 }
 
 const headingSizes = {
-  display: 'text-5xl sm:text-6xl lg:text-7xl leading-tight tracking-tight font-bold',
-  xl: 'text-3xl sm:text-4xl lg:text-5xl leading-snug tracking-tight font-bold',
-  lg: 'text-2xl sm:text-3xl leading-snug tracking-tight font-bold',
+  display: 'text-5xl sm:text-6xl lg:text-7xl leading-tight lg:leading-[1.25] tracking-[-0.025em] font-bold',
+  xl: 'text-3xl sm:text-4xl lg:text-5xl leading-snug tracking-[-0.025em] font-bold',
+  lg: 'text-2xl sm:text-[2rem] leading-[1.29] font-bold',
   md: 'text-xl sm:text-2xl leading-snug font-bold',
   sm: 'text-lg leading-snug font-bold',
 }
@@ -49,21 +49,6 @@ export function Text({ size = 'md', tone = 'default', className, children }: Tex
         className,
       )}
     >
-      {children}
-    </p>
-  )
-}
-
-/** Small uppercase Latin label placed above section headings. */
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p
-      className={clsx(
-        'flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent',
-        className,
-      )}
-    >
-      <span aria-hidden="true" className="h-px w-6 bg-accent" />
       {children}
     </p>
   )
