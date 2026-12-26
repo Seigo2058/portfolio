@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import SiteHeader from './components/layout/SiteHeader'
 import SiteFooter from './components/layout/SiteFooter'
 import AboutPage from './pages/AboutPage'
@@ -14,6 +14,12 @@ export default function App() {
   const work = route.name === 'work' ? getWork(route.slug) : undefined
   const section = route.name === 'home' ? route.section : undefined
 
+  // Header and footer rules follow the colour of the work being shown.
+  const chrome = {
+    '--header-line': `${work?.theme.line ?? '#efdcc5'}b3`,
+    '--footer-line': work?.theme.line ?? 'var(--color-line)',
+  } as CSSProperties
+
   useEffect(() => {
     // Scroll to the requested section after render, or to the top on page change.
     const target = section ? document.getElementById(section) : null
@@ -23,7 +29,7 @@ export default function App() {
   }, [hash, section, work])
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div style={chrome} className="flex min-h-screen flex-col">
       <a
         href="#main"
         onClick={(event) => {
@@ -38,7 +44,11 @@ export default function App() {
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {route.name === 'aboutMe' ? (
           <AboutPage />
-        ) : work?.detail ? <WorkPage key={work.slug} work={{ ...work, detail: work.detail }} /> : <HomePage />}
+        ) : work ? (
+          <WorkPage key={work.slug} work={work} />
+        ) : (
+          <HomePage />
+        )}
       </main>
       <SiteFooter />
     </div>

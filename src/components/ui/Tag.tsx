@@ -1,15 +1,16 @@
 import clsx from 'clsx'
 
-type TagProps = { children: string; tone?: 'neutral' | 'accent' }
+type TagProps = { children: string; tone?: 'neutral' | 'accent' | 'theme' }
 
 /** Small label for skills and technologies. */
 export default function Tag({ children, tone = 'neutral' }: TagProps) {
   return (
     <li
       className={clsx(
-        'inline-flex items-center rounded-full px-3 py-1 text-xs font-medium leading-5 tracking-wide',
+        'inline-flex items-center rounded-full px-3 py-1 text-sm font-medium leading-5 tracking-wide',
         tone === 'neutral' && 'bg-surface text-ink border border-line',
         tone === 'accent' && 'bg-accent-soft text-accent-strong',
+        tone === 'theme' && 'bg-(--tag-bg) text-(--tag-text)',
       )}
     >
       {children}
