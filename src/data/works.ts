@@ -1,23 +1,29 @@
-import allerqualAllergies from "../assets/works/allerqual-feature-allergies.webp";
+import allerqualBand from "../assets/works/thumbs/allerqual-band.webp";
+import allerqualBg from "../assets/works/thumbs/allerqual-bg.webp";
+import allerqualCard from "../assets/works/thumbs/allerqual-card.webp";
+import pattoBand from "../assets/works/thumbs/patto-band.webp";
+import pattoBg from "../assets/works/thumbs/patto-bg.webp";
+import pattoCard from "../assets/works/thumbs/patto-card.webp";
+import higumaBand from "../assets/works/thumbs/higuma-band.webp";
+import higumaBg from "../assets/works/thumbs/higuma-bg.webp";
+import higumaCard from "../assets/works/thumbs/higuma-card.webp";
 import allerqualCapture from "../assets/works/allerqual-screen-capture.webp";
+import higumaHome from "../assets/works/higuma-home.webp";
+import ebetsuBand from "../assets/works/thumbs/ebetsu-band.webp";
+import ebetsuBg from "../assets/works/thumbs/ebetsu-bg.webp";
+import ebetsuCard from "../assets/works/thumbs/ebetsu-card.webp";
+import allerqualAllergies from "../assets/works/allerqual-feature-allergies.webp";
 import allerqualDetail from "../assets/works/allerqual-feature-detail.webp";
-import allerqualScreenDetail from "../assets/works/allerqual-screen-detail.webp";
-import allerqualScreenHome from "../assets/works/allerqual-screen-home.webp";
 import ebetsuBirds from "../assets/works/ebetsu-feature-birds.webp";
 import ebetsuForest from "../assets/works/ebetsu-feature-forest.webp";
 import ebetsuHome from "../assets/works/ebetsu-feature-home.webp";
 import ebetsuLife from "../assets/works/ebetsu-feature-life.webp";
-import ebetsuScreen from "../assets/works/ebetsu-screen.webp";
 import higumaCause from "../assets/works/higuma-feature-cause.webp";
 import higumaEcology from "../assets/works/higuma-feature-ecology.webp";
-import higumaHome from "../assets/works/higuma-home.webp";
 import higumaMeasures from "../assets/works/higuma-feature-measures.webp";
 import pattoRoutes from "../assets/works/patto-feature-routes.webp";
 import pattoSchedule from "../assets/works/patto-feature-schedule.webp";
 import pattoTimetable from "../assets/works/patto-feature-timetable.webp";
-import pattoScreen1 from "../assets/works/patto-screen-1.webp";
-import pattoScreen2 from "../assets/works/patto-screen-2.webp";
-import pattoScreen3 from "../assets/works/patto-screen-3.webp";
 import processEmpathy from "../assets/works/process/empathy.webp";
 import processIdeate from "../assets/works/process/ideate.webp";
 import processMap from "../assets/works/process/map.webp";
@@ -95,9 +101,17 @@ export type WorkTheme = {
   iconLine: string;
 };
 
-export type Thumbnail =
-  | { kind: "phones"; screens: [ImageSlot, ImageSlot, ImageSlot] }
-  | { kind: "macbook"; screen: ImageSlot; background?: string };
+export type Box = { x: number; y: number; width: number; height: number };
+
+/** A background picture and the devices exported in front of it. */
+export type Thumbnail = {
+  background: string;
+  alt: string;
+  /** Home list: devices on a 588 × 369 canvas. */
+  card: { src: string; box: Box };
+  /** Work page band: devices on an 840 × 520 canvas. */
+  band: { src: string; box: Box };
+};
 
 export type Work = {
   slug: string;
@@ -113,6 +127,33 @@ export type Work = {
   compactTitle?: boolean;
   detail: WorkDetail;
 };
+
+const thumbnails = {
+  allerqual: {
+    background: allerqualBg,
+    card: { src: allerqualCard, box: { x: 84, y: 44, width: 419, height: 296 } },
+    band: { src: allerqualBand, box: { x: -18, y: 0, width: 876, height: 550 } },
+  },
+  patto: {
+    background: pattoBg,
+    card: { src: pattoCard, box: { x: 87, y: 44, width: 412.67, height: 298 } },
+    band: { src: pattoBand, box: { x: -18, y: 0, width: 876, height: 550 } },
+  },
+  higuma: {
+    background: higumaBg,
+    card: { src: higumaCard, box: { x: 76, y: 50, width: 435.67, height: 278.67 } },
+    band: { src: higumaBand, box: { x: 0, y: 0, width: 840, height: 538 } },
+  },
+  ebetsu: {
+    background: ebetsuBg,
+    card: { src: ebetsuCard, box: { x: 76, y: 50, width: 435.67, height: 278.67 } },
+    band: { src: ebetsuBand, box: { x: 0, y: 0, width: 840, height: 538 } },
+  },
+};
+
+function thumbnail(key: keyof typeof thumbnails, alt: string): Thumbnail {
+  return { alt, ...thumbnails[key] };
+}
 
 export const works: Work[] = [
   {
@@ -134,14 +175,7 @@ export const works: Work[] = [
       iconLine: "#d6bda3",
     },
     siteIcon: siteAllerqual,
-    thumbnail: {
-      kind: "phones",
-      screens: [
-        { src: allerqualCapture, alt: "ALLERQUAL の撮影画面" },
-        { src: allerqualScreenHome, alt: "ALLERQUAL のホーム画面" },
-        { src: allerqualScreenDetail, alt: "ALLERQUAL の料理詳細画面" },
-      ],
-    },
+    thumbnail: thumbnail("allerqual", "ALLERQUAL の撮影画面・ホーム画面・料理詳細画面"),
     featureRatio: "351 / 719",
     detail: {
       lead: "タイの大学(RMUTT)と北海道情報大学の「国際コラボレーションワークショップ」に参加し、Webサイト開発チームで制作しました。",
@@ -294,14 +328,7 @@ export const works: Work[] = [
       iconLine: "#b9cfa3",
     },
     siteIcon: sitePatto,
-    thumbnail: {
-      kind: "phones",
-      screens: [
-        { src: pattoScreen1, alt: "パッと見通学 の時間割画面" },
-        { src: pattoScreen2, alt: "パッと見通学 のホーム画面" },
-        { src: pattoScreen3, alt: "パッと見通学 の時刻表画面" },
-      ],
-    },
+    thumbnail: thumbnail("patto", "パッと見通学 の時間割画面・ホーム画面・時刻表画面"),
     featureRatio: "350 / 760",
     detail: {
       lead: "大学の授業で制作したWebアプリ",
@@ -395,15 +422,7 @@ export const works: Work[] = [
       iconLine: "#cbb59d",
     },
     siteIcon: siteHiguma,
-    thumbnail: {
-      kind: "macbook",
-      screen: {
-        src: higumaHome,
-        alt: "となりのデカくて不器用なヤツ のトップ画面",
-      },
-      // Sky and road of the illustration, filling the letterbox around it.
-      background: "linear-gradient(#fffbeb 50%, #9a9a9a 50%)",
-    },
+    thumbnail: thumbnail("higuma", "となりのデカくて不器用なヤツ のトップ画面"),
     featureRatio: "554 / 312",
     compactTitle: true,
     detail: {
@@ -503,13 +522,7 @@ export const works: Work[] = [
       iconLine: "#b5c5a3",
     },
     siteIcon: siteEbetsu,
-    thumbnail: {
-      kind: "macbook",
-      screen: {
-        src: ebetsuScreen,
-        alt: "野鳥と暮らす街、江別 のトップ画面",
-      },
-    },
+    thumbnail: thumbnail("ebetsu", "野鳥と暮らす街、江別 のトップ画面"),
     featureRatio: "554 / 312",
     detail: {
       lead: "大学の授業で制作したWebサイト",

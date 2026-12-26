@@ -190,6 +190,35 @@ function Features({ work }: { work: Work }) {
   );
 }
 
+/** "View the site" and GitHub, shown beside the title and again at the end. */
+function SiteButtons({ work, className }: { work: Work; className?: string }) {
+  const action =
+    "flex h-11 items-center justify-center gap-2 rounded-full border px-7 text-sm font-medium tracking-[0.03em] transition-colors";
+  return (
+    <div className={clsx("flex flex-wrap gap-3", className)}>
+      <Link
+        href={work.detail.siteUrl}
+        external
+        className={clsx(
+          action,
+          "border-(--main) text-(--accent-text) hover:bg-(--placeholder)",
+        )}
+      >
+        サイトを見る
+        <img src={work.siteIcon} alt="" />
+      </Link>
+      <Link
+        href={work.detail.githubUrl}
+        external
+        className={clsx(action, "border-ink text-ink hover:bg-subtle")}
+      >
+        <img src={githubIcon} alt="" />
+        GitHub
+      </Link>
+    </div>
+  );
+}
+
 function WorkPager({ work }: { work: Work }) {
   const { prev, next } = getAdjacentWorks(work.slug);
   const cards = [
@@ -235,7 +264,7 @@ function WorkPager({ work }: { work: Work }) {
           ) : null,
         )}
       </ul>
-      <div className="flex justify-center pt-12">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-12">
         <Link
           href={paths.works}
           className="flex h-11 items-center gap-2 rounded-full border border-(--icon-line) bg-surface px-5 text-sm font-medium tracking-[0.025em] text-ink transition-colors hover:border-(--main)"
@@ -243,6 +272,7 @@ function WorkPager({ work }: { work: Work }) {
           <img src={listChevron} alt="" className="rotate-180" />
           一覧に戻る
         </Link>
+        <SiteButtons work={work} />
       </div>
     </nav>
   );
@@ -262,9 +292,6 @@ export default function WorkPage({ work }: { work: Work }) {
     "--overview-line": theme.overviewLine,
     "--icon-line": theme.iconLine,
   } as CSSProperties;
-
-  const action =
-    "flex h-11 items-center justify-center gap-2 rounded-full border px-7 text-sm font-medium tracking-[0.03em] transition-colors";
 
   return (
     <article style={colors}>
@@ -291,27 +318,10 @@ export default function WorkPage({ work }: { work: Work }) {
               >
                 {work.title}
               </Heading>
-              <div className="order-last flex flex-wrap gap-3 pb-8 lg:order-none lg:pb-0">
-                <Link
-                  href={detail.siteUrl}
-                  external
-                  className={clsx(
-                    action,
-                    "border-(--main) text-(--accent-text) hover:bg-(--placeholder)",
-                  )}
-                >
-                  サイトを見る
-                  <img src={work.siteIcon} alt="" />
-                </Link>
-                <Link
-                  href={detail.githubUrl}
-                  external
-                  className={clsx(action, "border-ink text-ink hover:bg-subtle")}
-                >
-                  <img src={githubIcon} alt="" />
-                  GitHub
-                </Link>
-              </div>
+              <SiteButtons
+                work={work}
+                className="order-last pb-8 lg:order-none lg:pb-0"
+              />
             <p className="pb-6 pt-4 text-base leading-[1.625] text-ink-muted text-ja lg:col-span-2 lg:pb-8">
               {detail.lead}
             </p>

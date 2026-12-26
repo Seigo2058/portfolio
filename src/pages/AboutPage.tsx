@@ -57,7 +57,7 @@ function Block({
 }
 
 function Timeline() {
-  const [order, setOrder] = useState<"desc" | "asc">("desc");
+  const [order, setOrder] = useState<"desc" | "asc">("asc");
   const items = order === "asc" ? timeline : [...timeline].reverse();
 
   const pill = (active: boolean) =>
@@ -75,19 +75,19 @@ function Timeline() {
       >
         <button
           type="button"
-          aria-pressed={order === "desc"}
-          onClick={() => setOrder("desc")}
-          className={pill(order === "desc")}
-        >
-          新しい順
-        </button>
-        <button
-          type="button"
           aria-pressed={order === "asc"}
           onClick={() => setOrder("asc")}
           className={pill(order === "asc")}
         >
           古い順
+        </button>
+        <button
+          type="button"
+          aria-pressed={order === "desc"}
+          onClick={() => setOrder("desc")}
+          className={pill(order === "desc")}
+        >
+          新しい順
         </button>
       </div>
 
