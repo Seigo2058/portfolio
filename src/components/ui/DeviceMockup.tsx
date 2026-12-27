@@ -1,62 +1,84 @@
-import clsx from 'clsx'
-import type { ImageSlot } from '../../data/works'
+import type { Box, Work } from "../../data/works";
 
-type DeviceMockupProps = {
-  pc: ImageSlot
-  sp?: ImageSlot
-  ratio?: 'video' | 'landscape'
-  className?: string
-}
-
-/** Frame and device positions per ratio, as % of the frame (sized in cqw so they scale with it). */
-const layouts = {
-  video: {
-    frame: 'aspect-video',
-    browser: 'left-[8%] top-[9%] w-[66%]',
-    browserAlone: 'left-[15%] top-[9%] w-[70%]',
-    phone: 'right-[9%] bottom-[7%] w-[18%]',
-  },
-  landscape: {
-    frame: 'aspect-[4/3]',
-    browser: 'left-[6%] top-[10%] w-[78%]',
-    browserAlone: 'left-[8%] top-[13%] w-[84%]',
-    phone: 'right-[6%] bottom-[8%] w-[22%]',
-  },
-}
-
-/** PC screenshot in a browser window, overlapped by the smartphone screenshot when one is given. */
-export default function DeviceMockup({ pc, sp, ratio = 'landscape', className }: DeviceMockupProps) {
-  const layout = layouts[ratio]
+/*
+ * A thumbnail is two pictures exported from Figma: a background and the
+ * devices in front of it (transparent, shadows included). Boxes are in the px
+ * of the design canvas and turned into percentages so they scale together.
+ */
+function Devices({
+  image,
+  alt,
+  canvas,
+}: {
+  image: { src: string; box: Box };
+  alt: string;
+  canvas: { width: number; height: number };
+}) {
+  const { src, box } = image;
   return (
-    <div className={clsx('@container relative overflow-hidden rounded-2xl bg-accent-soft', layout.frame, className)}>
-      <div
-        className={clsx(
-          'absolute overflow-hidden rounded-[1cqw] bg-surface shadow-[0_2cqw_5cqw_-1.5cqw_rgb(21_61_46/0.35)]',
-          sp ? layout.browser : layout.browserAlone,
-        )}
-      >
-        <div aria-hidden="true" className="flex items-center gap-[0.6cqw] border-b border-line px-[1.4cqw] py-[1.1cqw]">
-          <span className="size-[0.9cqw] rounded-full bg-line-strong" />
-          <span className="size-[0.9cqw] rounded-full bg-line-strong" />
-          <span className="size-[0.9cqw] rounded-full bg-line-strong" />
-        </div>
-        <img src={pc.src} alt={pc.alt} className="block aspect-[16/10] w-full object-cover object-top" loading="lazy" />
-      </div>
-      {sp && (
-        <div
-          className={clsx(
-            'absolute rounded-[3.2cqw] bg-ink p-[0.8cqw] shadow-[0_2cqw_4cqw_-1cqw_rgb(21_61_46/0.45)]',
-            layout.phone,
-          )}
-        >
-          <img
-            src={sp.src}
-            alt={sp.alt}
-            className="block aspect-[390/844] w-full rounded-[2.5cqw] object-cover object-top"
-            loading="lazy"
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className="absolute max-w-none"
+      style={{
+        left: `${(box.x / canvas.width) * 100}%`,
+        top: `${(box.y / canvas.height) * 100}%`,
+        width: `${(box.width / canvas.width) * 100}%`,
+        height: `${(box.height / canvas.height) * 100}%`,
+      }}
+    />
+  );
+}
+
+function Background({ src }: { src: string }) {
+  return (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      className="absolute inset-0 size-full object-fill"
+    />
+  );
+}
+
+/** Home list thumbnail (588 × 368). */
+export function WorkThumbnail({ work }: { work: Work }) {
+  const { thumbnail } = work;
+  return (
+    <div className="relative aspect-[588/368] overflow-hidden">
+      <Background src={thumbnail.background} />
+      <Devices
+        image={thumbnail.card}
+        alt={thumbnail.alt}
+        canvas={{ width: 588, height: 368 }}
+      />
+    </div>
+  );
+}
+
+const bandCanvas = { width: 840, height: 520 };
+
+/** Full-width band under the overview: 440px high on phones, 632px on PC. */
+export function WorkBand({ work }: { work: Work }) {
+  const { background, alt, band, bandSp } = work.thumbnail;
+  return (
+    <div className="relative flex h-[440px] items-center justify-center overflow-hidden px-6 sm:h-auto sm:py-14">
+      <Background src={background} />
+      {bandSp && (
+        <div className="relative -mx-6 aspect-[368/264] w-[calc(100%+26px)] max-w-[368px] shrink-0 sm:hidden">
+          <Devices
+            image={bandSp}
+            alt={alt}
+            canvas={{ width: 368, height: 264 }}
           />
         </div>
       )}
+      <div
+        className={`relative aspect-[840/520] w-full max-w-[840px] ${bandSp ? "max-sm:hidden" : ""}`}
+      >
+        <Devices image={band} alt={alt} canvas={bandCanvas} />
+      </div>
     </div>
-  )
+  );
 }

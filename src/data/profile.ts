@@ -17,6 +17,7 @@ export const profile = {
     "WebサイトやWebアプリ開発が好きです。大学でデザインからバックエンドまで学び、インターンでマーケティングについて学んだことで、ただ開発するだけでなく、なぜ必要なのかをペルソナや要件定義から考えて開発できます。",
   skills: ["HTML/CSS", "JavaScript", "Next.js", "GSAP", "p5.js"],
   github: "https://github.com/Seigo2058",
+  facebook: "https://www.facebook.com/profile.php?id=100045747380948",
   email: "s2421218@s.do-johodai.ac.jp",
 };
 

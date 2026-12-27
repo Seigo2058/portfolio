@@ -49,7 +49,7 @@ export default function Slideshow({ slides, label, interval = 5000, className }:
         />
       ))}
       {slides.length > 1 && (
-        <div className="absolute bottom-5 right-5 flex items-center gap-1 rounded-full bg-surface/45 p-1 backdrop-blur-sm">
+        <div className="absolute bottom-3 right-3 flex items-center gap-0.5 rounded-full bg-surface/45 p-1 backdrop-blur-sm lg:bottom-6 lg:right-6 lg:gap-1">
           {slides.map((slide, i) => (
             <button
               key={slide.src}
@@ -57,12 +57,12 @@ export default function Slideshow({ slides, label, interval = 5000, className }:
               onClick={() => setIndex(i)}
               aria-label={`${i + 1}枚目の写真を表示`}
               aria-current={i === index}
-              className="flex size-7 items-center justify-center rounded-full"
+              className="relative flex size-3 items-center justify-center rounded-full before:absolute before:-inset-x-px before:-inset-y-3 lg:size-7 lg:before:hidden"
             >
               <span
                 className={clsx(
-                  'block h-1.5 rounded-full transition-all duration-500 ease-calm',
-                  i === index ? 'w-4 bg-accent' : 'w-1.5 bg-ink/35',
+                  'block h-1 rounded-full lg:h-1.5 transition-all duration-500 ease-calm',
+                  i === index ? 'w-2 bg-accent lg:w-4' : 'w-1 bg-ink/35 lg:w-1.5',
                 )}
               />
             </button>

@@ -1,70 +1,53 @@
-import type { ReactNode } from 'react'
-import clsx from 'clsx'
+import type { ReactNode } from "react";
+import clsx from "clsx";
 
 type HeadingProps = {
-  level: 1 | 2 | 3
-  size?: 'display' | 'xl' | 'lg' | 'md' | 'sm'
-  className?: string
-  id?: string
-  children: ReactNode
-}
+  level: 1 | 2 | 3;
+  size?: "display" | "displayCompact" | "name" | "top" | "section";
+  className?: string;
+  id?: string;
+  children: ReactNode;
+};
 
+/** Phone size first, PC size from `lg`. Line heights are multiples of 4px. */
 const headingSizes = {
-  display: 'text-5xl sm:text-6xl lg:text-7xl leading-tight tracking-tight font-bold',
-  xl: 'text-3xl sm:text-4xl lg:text-5xl leading-snug tracking-tight font-bold',
-  lg: 'text-2xl sm:text-3xl leading-snug tracking-tight font-bold',
-  md: 'text-xl sm:text-2xl leading-snug font-bold',
-  sm: 'text-lg leading-snug font-bold',
-}
+  display:
+    "text-[48px] leading-[60px] tracking-[-1.8px] lg:text-[72px] lg:leading-[88px]",
+  /** Work titles too long for one line at full size. */
+  displayCompact:
+    "text-[48px] leading-[60px] tracking-[-1.8px] lg:text-[60px] lg:leading-[88px]",
+  name: "text-[36px] leading-[48px] tracking-[-1.8px] lg:text-[48px] lg:leading-[56px] lg:tracking-[0.6px]",
+  top: "text-[30px] leading-[40px] tracking-[-1.2px] lg:text-[48px] lg:leading-[64px]",
+  section: "text-[24px] leading-[32px] lg:text-[32px] lg:leading-[40px]",
+};
 
-export function Heading({ level, size = 'lg', className, id, children }: HeadingProps) {
-  const Tag = `h${level}` as const
+export function Heading({
+  level,
+  size = "section",
+  className,
+  id,
+  children,
+}: HeadingProps) {
+  const Tag = `h${level}` as const;
   return (
-    <Tag id={id} className={clsx('text-ink text-ja', headingSizes[size], className)}>
+    <Tag
+      id={id}
+      className={clsx(
+        "font-bold text-ink text-ja",
+        headingSizes[size],
+        className,
+      )}
+    >
       {children}
     </Tag>
-  )
+  );
 }
 
-type TextProps = {
-  size?: 'lg' | 'md' | 'sm'
-  tone?: 'default' | 'muted'
-  className?: string
-  children: ReactNode
+/** Running text: 16px on 36px lines. */
+export function Text({ children }: { children: ReactNode }) {
+  return <p className="text-base leading-9 text-ink text-ja">{children}</p>;
 }
 
-const textSizes = {
-  lg: 'text-base sm:text-lg leading-loose',
-  md: 'text-base leading-loose',
-  sm: 'text-sm leading-relaxed',
-}
-
-export function Text({ size = 'md', tone = 'default', className, children }: TextProps) {
-  return (
-    <p
-      className={clsx(
-        'text-ja',
-        textSizes[size],
-        tone === 'muted' ? 'text-ink-muted' : 'text-ink',
-        className,
-      )}
-    >
-      {children}
-    </p>
-  )
-}
-
-/** Small uppercase Latin label placed above section headings. */
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p
-      className={clsx(
-        'flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent',
-        className,
-      )}
-    >
-      <span aria-hidden="true" className="h-px w-6 bg-accent" />
-      {children}
-    </p>
-  )
-}
+/** Small bold label in spaced capitals. */
+export const labelStyle =
+  "text-sm leading-5 font-bold tracking-[2.4px] text-ink-muted uppercase";
