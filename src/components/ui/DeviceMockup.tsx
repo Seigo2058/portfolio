@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import type { Box, Work } from "../../data/works";
 
 /*
@@ -7,16 +6,15 @@ import type { Box, Work } from "../../data/works";
  * of the design canvas and turned into percentages so they scale together.
  */
 function Devices({
-  src,
+  image,
   alt,
-  box,
   canvas,
 }: {
-  src: string;
+  image: { src: string; box: Box };
   alt: string;
-  box: Box;
   canvas: { width: number; height: number };
 }) {
+  const { src, box } = image;
   return (
     <img
       src={src}
@@ -33,46 +31,53 @@ function Devices({
   );
 }
 
-function Background({ src, className }: { src: string; className: string }) {
+function Background({ src }: { src: string }) {
   return (
     <img
       src={src}
       alt=""
       loading="lazy"
-      className={clsx("absolute inset-0 size-full", className)}
+      className="absolute inset-0 size-full object-fill"
     />
   );
 }
 
-/** Home list thumbnail (588 × 369). */
+/** Home list thumbnail (588 × 368). */
 export function WorkThumbnail({ work }: { work: Work }) {
   const { thumbnail } = work;
   return (
-    <div className="relative aspect-[588/369] overflow-hidden">
-      <Background src={thumbnail.background} className="object-fill" />
+    <div className="relative aspect-[588/368] overflow-hidden">
+      <Background src={thumbnail.background} />
       <Devices
-        src={thumbnail.card.src}
+        image={thumbnail.card}
         alt={thumbnail.alt}
-        box={thumbnail.card.box}
-        canvas={{ width: 588, height: 369 }}
+        canvas={{ width: 588, height: 368 }}
       />
     </div>
   );
 }
 
-/** Full-width band under the overview on a work page. */
+const bandCanvas = { width: 840, height: 520 };
+
+/** Full-width band under the overview: 440px high on phones, 632px on PC. */
 export function WorkBand({ work }: { work: Work }) {
-  const { thumbnail } = work;
+  const { background, alt, band, bandSp } = work.thumbnail;
   return (
-    <div className="relative overflow-hidden px-6 py-10 sm:py-14">
-      <Background src={thumbnail.background} className="object-fill" />
-      <div className="relative mx-auto aspect-[840/520] max-w-[840px]">
-        <Devices
-          src={thumbnail.band.src}
-          alt={thumbnail.alt}
-          box={thumbnail.band.box}
-          canvas={{ width: 840, height: 520 }}
-        />
+    <div className="relative flex h-[440px] items-center justify-center overflow-hidden px-6 sm:h-auto sm:py-14">
+      <Background src={background} />
+      {bandSp && (
+        <div className="relative -mx-6 aspect-[368/264] w-[calc(100%+26px)] max-w-[368px] shrink-0 sm:hidden">
+          <Devices
+            image={bandSp}
+            alt={alt}
+            canvas={{ width: 368, height: 264 }}
+          />
+        </div>
+      )}
+      <div
+        className={`relative aspect-[840/520] w-full max-w-[840px] ${bandSp ? "max-sm:hidden" : ""}`}
+      >
+        <Devices image={band} alt={alt} canvas={bandCanvas} />
       </div>
     </div>
   );

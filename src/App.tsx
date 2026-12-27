@@ -14,10 +14,9 @@ export default function App() {
   const work = route.name === 'work' ? getWork(route.slug) : undefined
   const section = route.name === 'home' ? route.section : undefined
 
-  // Header and footer rules follow the colour of the work being shown.
+  // The header rule follows the colour of the work being shown.
   const chrome = {
     '--header-line': `${work?.theme.line ?? '#efdcc5'}b3`,
-    '--footer-line': work?.theme.line ?? 'var(--color-line)',
   } as CSSProperties
 
   useEffect(() => {

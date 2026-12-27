@@ -1,3 +1,10 @@
+import type { CSSProperties } from "react";
+import pattoRoutePoster from "../assets/works/videos/patto-route-poster.webp";
+import pattoRouteVideo from "../assets/works/videos/patto-route.mp4";
+import pattoSchedulePoster from "../assets/works/videos/patto-schedule-poster.webp";
+import pattoScheduleVideo from "../assets/works/videos/patto-schedule.mp4";
+import pattoTimetablePoster from "../assets/works/videos/patto-timetable-poster.webp";
+import pattoTimetableVideo from "../assets/works/videos/patto-timetable.mp4";
 import allerqualBand from "../assets/works/thumbs/allerqual-band.webp";
 import allerqualBg from "../assets/works/thumbs/allerqual-bg.webp";
 import allerqualCard from "../assets/works/thumbs/allerqual-card.webp";
@@ -21,18 +28,21 @@ import ebetsuLife from "../assets/works/ebetsu-feature-life.webp";
 import higumaCause from "../assets/works/higuma-feature-cause.webp";
 import higumaEcology from "../assets/works/higuma-feature-ecology.webp";
 import higumaMeasures from "../assets/works/higuma-feature-measures.webp";
-import pattoRoutes from "../assets/works/patto-feature-routes.webp";
-import pattoSchedule from "../assets/works/patto-feature-schedule.webp";
-import pattoTimetable from "../assets/works/patto-feature-timetable.webp";
 import processEmpathy from "../assets/works/process/empathy.webp";
 import processIdeate from "../assets/works/process/ideate.webp";
 import processMap from "../assets/works/process/map.webp";
 import processPersona from "../assets/works/process/persona.webp";
 import processPrototype from "../assets/works/process/proto.webp";
-import siteAllerqual from "../assets/icons/site-allerqual.svg";
-import siteEbetsu from "../assets/icons/site-ebetsu.svg";
-import siteHiguma from "../assets/icons/site-higuma.svg";
-import sitePatto from "../assets/icons/site-patto.svg";
+import allerqualStackPc from "../assets/works/stack/allerqual-pc.svg";
+import allerqualStackSp from "../assets/works/stack/allerqual-sp.svg";
+import pattoStackPc from "../assets/works/stack/patto-pc.svg";
+import pattoStackSp from "../assets/works/stack/patto-sp.svg";
+import higumaStackPc from "../assets/works/stack/higuma-pc.svg";
+import higumaStackSp from "../assets/works/stack/higuma-sp.svg";
+import ebetsuStackPc from "../assets/works/stack/ebetsu-pc.svg";
+import ebetsuStackSp from "../assets/works/stack/ebetsu-sp.svg";
+import allerqualBandSp from "../assets/works/thumbs/allerqual-band-sp.webp";
+import pattoBandSp from "../assets/works/thumbs/patto-band-sp.webp";
 
 /**
  * Work data. The work page (pages/WorkPage.tsx) is a template driven entirely
@@ -49,17 +59,24 @@ export type Crop = {
   top: number;
 };
 
+export type ScreenVideo = { src: string; poster: string };
+
 export type WorkFeature = {
   title: string;
   description: string;
-  image: ImageSlot & { crop?: Crop };
-};
+} & (
+  | { image: ImageSlot & { crop?: Crop }; video?: never }
+  /** A screen recording shown instead of a picture. */
+  | { video: ScreenVideo; image?: never }
+);
 
 export type ProcessStep = {
   title: string;
   text: string;
   image: ImageSlot & { crop: Crop };
 };
+
+export type DiagramImage = { src: string; width: number; height: number };
 
 export type WorkDetail = {
   lead: string;
@@ -76,6 +93,8 @@ export type WorkDetail = {
   origin?: string;
   designThinking?: ProcessStep[];
   techReasons: string;
+  /** Diagram of how the technologies fit together. */
+  stack: { pc: DiagramImage; sp: DiagramImage; alt: string };
   features: WorkFeature[];
   highlights: string;
   challenges?: { title: string; text: string }[];
@@ -84,22 +103,34 @@ export type WorkDetail = {
   history: { date: string; text: string }[];
 };
 
-/** Colours taken from each product, applied to its thumbnail and page. */
+/** Colours taken from each product, applied to its list entry and page. */
 export type WorkTheme = {
-  /** Thumbnail gradient, top and bottom. */
-  light: string;
   main: string;
-  /** "サイトを見る" label. */
-  accentText: string;
-  /** Feature numbers. */
-  strong: string;
+  /** Tags, and the backdrop of feature images. */
   tagBg: string;
+  /** Tag labels and feature numbers. */
   tagText: string;
-  placeholder: string;
+  /** Rules between sections and around cards. */
   line: string;
-  overviewLine: string;
-  iconLine: string;
+  /** Rule above the overview, back button and previous / next cards. */
+  border: string;
+  /** Card arrows at the first and last card. */
+  disabledBg: string;
+  disabledLine: string;
 };
+
+/** The theme as CSS variables: `--main`, `--tag-bg`, `--line` … */
+export function themeStyle(theme: WorkTheme) {
+  return {
+    "--main": theme.main,
+    "--tag-bg": theme.tagBg,
+    "--tag-text": theme.tagText,
+    "--line": theme.line,
+    "--border": theme.border,
+    "--disabled-bg": theme.disabledBg,
+    "--disabled-line": theme.disabledLine,
+  } as CSSProperties;
+}
 
 export type Box = { x: number; y: number; width: number; height: number };
 
@@ -107,10 +138,12 @@ export type Box = { x: number; y: number; width: number; height: number };
 export type Thumbnail = {
   background: string;
   alt: string;
-  /** Home list: devices on a 588 × 369 canvas. */
+  /** Home list: devices on a 588 × 368 canvas. */
   card: { src: string; box: Box };
   /** Work page band: devices on an 840 × 520 canvas. */
   band: { src: string; box: Box };
+  /** Phone arrangement of the band, on a 368 × 264 canvas. Omit to scale `band`. */
+  bandSp?: { src: string; box: Box };
 };
 
 export type Work = {
@@ -119,7 +152,6 @@ export type Work = {
   summary: string;
   tags: string[];
   theme: WorkTheme;
-  siteIcon: string;
   thumbnail: Thumbnail;
   /** Aspect ratio of the feature screenshots, as "width / height". */
   featureRatio: string;
@@ -133,11 +165,13 @@ const thumbnails = {
     background: allerqualBg,
     card: { src: allerqualCard, box: { x: 84, y: 44, width: 419, height: 296 } },
     band: { src: allerqualBand, box: { x: -18, y: 0, width: 876, height: 550 } },
+    bandSp: { src: allerqualBandSp, box: { x: -8, y: -4, width: 384, height: 288 } },
   },
   patto: {
     background: pattoBg,
     card: { src: pattoCard, box: { x: 87, y: 44, width: 412.67, height: 298 } },
     band: { src: pattoBand, box: { x: -18, y: 0, width: 876, height: 550 } },
+    bandSp: { src: pattoBandSp, box: { x: -8, y: -4, width: 384, height: 288 } },
   },
   higuma: {
     background: higumaBg,
@@ -163,20 +197,16 @@ export const works: Work[] = [
       "タイの大学との国際ワークショップで制作した、食物アレルギー対応のメニュー確認Webアプリ",
     tags: ["Next.js", "Tailwind CSS", "Supabase", "Gemini API"],
     theme: {
-      light: "#f6c47b",
       main: "#e98b00",
-      accentText: "#e98b00",
-      strong: "#8a4700",
       tagBg: "#fff0d8",
       tagText: "#8a4700",
-      placeholder: "#ffeacf",
       line: "#efdcc5",
-      overviewLine: "#f1d4a9",
-      iconLine: "#d6bda3",
+      border: "#d6bda3",
+      disabledBg: "#f8ebdd",
+      disabledLine: "#efdcc5",
     },
-    siteIcon: siteAllerqual,
     thumbnail: thumbnail("allerqual", "ALLERQUAL の撮影画面・ホーム画面・料理詳細画面"),
-    featureRatio: "351 / 719",
+    featureRatio: "350 / 720",
     detail: {
       lead: "タイの大学(RMUTT)と北海道情報大学の「国際コラボレーションワークショップ」に参加し、Webサイト開発チームで制作しました。",
       siteUrl: "https://iwdc-1-allerqual.vercel.app/",
@@ -191,15 +221,12 @@ export const works: Work[] = [
         role: "企画・要件定義・技術選定・コーディング",
         tech: [
           {
-            label: "システム",
-            items: [
-              "Next.js",
-              "Tailwind CSS",
-              "Supabase",
-              "Vercel",
-              "Gemini API",
-            ],
+            label: "アプリ側",
+            items: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
           },
+          { label: "AI側", items: ["Python", "FastAPI", "Gemini API"] },
+          { label: "DB", items: ["Supabase", "ChromaDB"] },
+          { label: "インフラ", items: ["Vercel", "Render"] },
           { label: "デザイン", items: ["Figma", "Illustrator"] },
         ],
       },
@@ -256,6 +283,11 @@ export const works: Work[] = [
       ],
       techReasons:
         "主な要件は、ユーザーの情報をもとにサイトの内容を動的に変えられること、料理の情報を保存するためにデータベースが必要なこと、開発期間が短いため比較的開発しやすいWebアプリで作ることの3点でした。そこで、以前に使った経験のあるReactベースのフレームワーク、Next.jsを採用しました。データベースは、PostgreSQLで環境構築が容易なSupabaseを選び、ホスティングは、Next.jsとの親和性が高いVercelを採用しました。",
+      stack: {
+        pc: { src: allerqualStackPc, width: 792, height: 372 },
+        sp: { src: allerqualStackSp, width: 342, height: 702 },
+        alt: "ALLERQUALの構成図。アプリ側(Next.js・React・TypeScript・Tailwind、Vercelで稼働)からAI側(FastAPI・Python、Renderで稼働)へ写真を送信し、AI側はGemini APIで写真から料理名を判別する。DB(Supabase・PostgreSQL)を料理名で照合して料理データを受け取り、結果をアプリ側に表示する。",
+      },
       features: [
         {
           title: "撮影画面",
@@ -316,18 +348,14 @@ export const works: Work[] = [
     summary: "大学の授業で制作したWebアプリ。時間割から毎日の通学ルートを計算",
     tags: ["Next.js", "Tailwind CSS", "Firebase", "TransitAPI"],
     theme: {
-      light: "#d3f3b3",
-      main: "#a0e25e",
-      accentText: "#3f7212",
-      strong: "#3a6a10",
+      main: "#3f7212",
       tagBg: "#ecfadd",
       tagText: "#3a6a10",
-      placeholder: "#e6f7d3",
       line: "#dbe8cd",
-      overviewLine: "#cfe8b4",
-      iconLine: "#b9cfa3",
+      border: "#b9cfa3",
+      disabledBg: "#e3eade",
+      disabledLine: "#d4dfcb",
     },
-    siteIcon: sitePatto,
     thumbnail: thumbnail("patto", "パッと見通学 の時間割画面・ホーム画面・時刻表画面"),
     featureRatio: "350 / 760",
     detail: {
@@ -359,24 +387,26 @@ export const works: Work[] = [
         "大学生は曜日によって通学時間が違い、変則的な予定も入りやすいため、毎日の通学で使うJRやバスの時間を覚えられません。特に北海道情報大学は本数の限られたバスでの通学が必須なため、バスの時間を確認する必要があります。",
       techReasons:
         "Webアプリの開発が前提だったため、いくつかのフレームワークを候補に挙げました。開発期間が短いことから、構築が簡単に完了するVercelと相性の良いNext.jsを採用しました。また、Tailwind CSSは、Next.jsのメリットであるServer Componentsと相性が良いため採用しました。",
+      stack: {
+        pc: { src: pattoStackPc, width: 792, height: 268 },
+        sp: { src: pattoStackSp, width: 342, height: 656 },
+        alt: "パッと見通学の構成図。アプリ側(Next.js・React・TypeScript・Tailwind、Vercelで稼働)が、DB(Cloud Firestore)から時刻表・停留所・時限のデータを読み込み、外部APIのTransitAPIで乗換経路を検索して経路の候補を受け取る。",
+      },
       features: [
         {
           title: "時間割からのルート計算",
           description: "時間割から毎日の通学ルートを計算できます。",
-          image: {
-            src: pattoSchedule,
-            alt: "パッと見通学 の1週間の移動スケジュール画面",
-          },
+          video: { src: pattoScheduleVideo, poster: pattoSchedulePoster },
         },
         {
           title: "ルートの検索・登録",
           description: "通学以外のルートを調べて登録できます。",
-          image: { src: pattoRoutes, alt: "パッと見通学 のルート検索結果画面" },
+          video: { src: pattoRouteVideo, poster: pattoRoutePoster },
         },
         {
           title: "時刻表の計算・登録",
           description: "通学以外の時刻表を計算して登録できます。",
-          image: { src: pattoTimetable, alt: "パッと見通学 の時刻表画面" },
+          video: { src: pattoTimetableVideo, poster: pattoTimetablePoster },
         },
       ],
       highlights:
@@ -410,18 +440,14 @@ export const works: Work[] = [
       "Webデザインコンテスト応募作品(優秀賞)。ヒグマの生態と問題の原因を伝えるサイト",
     tags: ["HTML", "SCSS", "JavaScript", "GSAP", "p5.js"],
     theme: {
-      light: "#cfa97f",
       main: "#90653a",
-      accentText: "#90653a",
-      strong: "#6b4520",
       tagBg: "#f6ebdf",
       tagText: "#6b4520",
-      placeholder: "#f3e6d7",
       line: "#e6dacd",
-      overviewLine: "#dcc6ad",
-      iconLine: "#cbb59d",
+      border: "#cbb59d",
+      disabledBg: "#eee8e3",
+      disabledLine: "#e5dcd3",
     },
-    siteIcon: siteHiguma,
     thumbnail: thumbnail("higuma", "となりのデカくて不器用なヤツ のトップ画面"),
     featureRatio: "554 / 312",
     compactTitle: true,
@@ -451,6 +477,11 @@ export const works: Work[] = [
         "昨今のニュースでヒグマの問題個体が取り沙汰される中、北海道に住む若者に、ヒグマの正しい生態やヒグマ問題の根本的な原因を、正しくわかりやすく説明するために制作しました。",
       techReasons:
         "インタラクティブなWebサイトを作るにあたって、ストレスなく読みやすいアニメーションや視覚的な面白さが重要だと考えました。そこで、Webサイトのプレーンな構成にGSAPとp5.jsといったJavaScriptライブラリを導入し、表現の幅を増やしました。",
+      stack: {
+        pc: { src: higumaStackPc, width: 792, height: 268 },
+        sp: { src: higumaStackSp, width: 342, height: 664 },
+        alt: "となりのデカくて不器用なヤツの構成図。開発時にSass(SCSS)で書いたスタイルをCSSに変換し、HTML・CSS・JavaScriptをブラウザで表示する。GSAP(スクロール演出)、p5.js(背景アニメーション)、jQuery(アコーディオン)はCDNで読み込み、GitHub Pagesで公開している。",
+      },
       features: [
         {
           title: "ホーム",
@@ -510,18 +541,14 @@ export const works: Work[] = [
     summary: "大学の授業で制作したWebサイト。江別市への移住を促す提案",
     tags: ["HTML", "CSS", "JavaScript", "GSAP", "Slick.js"],
     theme: {
-      light: "#a9c48d",
       main: "#50772e",
-      accentText: "#50772e",
-      strong: "#3c5b20",
       tagBg: "#eaf2e1",
       tagText: "#3c5b20",
-      placeholder: "#e3eed8",
       line: "#d9e2cf",
-      overviewLine: "#c6d6b4",
-      iconLine: "#b5c5a3",
+      border: "#b5c5a3",
+      disabledBg: "#e6ebe1",
+      disabledLine: "#d8e0d1",
     },
-    siteIcon: siteEbetsu,
     thumbnail: thumbnail("ebetsu", "野鳥と暮らす街、江別 のトップ画面"),
     featureRatio: "554 / 312",
     detail: {
@@ -548,6 +575,11 @@ export const works: Work[] = [
         "大学の授業「Web制作プロジェクト」で、江別市への移住を促進するアイデアを見つけてWebサイトを制作するというテーマに取り組みました。江別市にある野幌森林公園は豊かな自然があり、シマエナガやシマフクロウなど人気のある野鳥が数多く生息しています。野鳥観察の趣味を生活の一部に取り入れた暮らしを提案しています。",
       techReasons:
         "保守を考慮しない静的なWebサイトの構築だったため、プレーンなHTML・CSS・JavaScriptで開発しました。画像のスライドショーにはSlick.jsを、画面が固定されるスクロールアニメーションの実現にはGSAPを採用しました。",
+      stack: {
+        pc: { src: ebetsuStackPc, width: 792, height: 268 },
+        sp: { src: ebetsuStackSp, width: 342, height: 392 },
+        alt: "野鳥と暮らす街、江別の構成図。HTML・CSS・JavaScriptを基本に、画像のスライドショーにSlick.js(jQueryプラグイン)、画面を固定するスクロールアニメーションにGSAPのScrollTriggerを使い、GitHub Pagesで公開している。",
+      },
       features: [
         {
           title: "ホーム",

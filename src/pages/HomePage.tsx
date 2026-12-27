@@ -1,25 +1,21 @@
-import arrowRight from "../assets/icons/arrow-right.svg";
-import arrowRightInk from "../assets/icons/arrow-right-ink.svg";
-import contactArrow from "../assets/icons/contact-arrow.svg";
-import contactGithub from "../assets/icons/contact-github.svg";
-import contactMail from "../assets/icons/contact-mail.svg";
-import Button from "../components/ui/Button";
+import ContactList from "../components/ContactList";
+import { PrimaryButton, ViewWorkButton } from "../components/ui/Button";
 import { WorkThumbnail } from "../components/ui/DeviceMockup";
+import { Container, SplitGrid } from "../components/ui/Layout";
 import Link from "../components/ui/Link";
 import Reveal from "../components/ui/Reveal";
 import Slideshow from "../components/ui/Slideshow";
 import { TagList } from "../components/ui/Tag";
-import { Heading } from "../components/ui/Typography";
-import { Container } from "../components/ui/Layout";
+import { Heading, labelStyle } from "../components/ui/Typography";
 import { heroPhotos, profile } from "../data/profile";
-import { works, type Work } from "../data/works";
+import { themeStyle, works, type Work } from "../data/works";
 import { paths } from "../lib/router";
 
 function Hero() {
   return (
     <section
       aria-labelledby="hero-name"
-      className="relative flex min-h-[calc(100svh-4rem)] overflow-hidden flex-col justify-center gap-12 py-20 lg:flex-row lg:items-center"
+      className="relative flex flex-col gap-6 overflow-hidden pb-12 pt-16 lg:min-h-[calc(100svh-4rem)] lg:flex-row lg:items-center lg:py-20"
     >
       <Container>
         <div className="lg:w-1/2 lg:pr-12">
@@ -31,7 +27,7 @@ function Hero() {
                 </span>
               ))}
             </Heading>
-            <p className="mt-6 text-base leading-[1.42] text-ink-muted">
+            <p className="pt-6 text-base leading-6 text-ink-muted">
               {profile.affiliation}
               <br />
               {profile.laboratory}
@@ -43,11 +39,11 @@ function Hero() {
       <Slideshow
         slides={heroPhotos}
         label={`${profile.nameJa}の写真`}
-        className="mx-6 aspect-[4/3] rounded-3xl sm:mx-10 lg:absolute lg:inset-y-0 lg:right-0 lg:m-0 lg:aspect-auto lg:w-[calc(50%+3rem)] lg:rounded-none"
+        className="mx-6 h-[350px] rounded-2xl sm:mx-10 sm:h-[480px] lg:absolute lg:inset-y-0 lg:right-0 lg:m-0 lg:h-auto lg:w-1/2 lg:rounded-none"
       />
       <Link
         href={paths.works}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 lg:left-[28.7%] flex-col items-center gap-2 text-sm font-medium uppercase tracking-[0.2em] text-ink-muted hover:text-ink sm:flex"
+        className="absolute bottom-6 left-[28.9%] hidden -translate-x-1/2 flex-col items-center gap-2 text-sm leading-5 tracking-[2.4px] text-ink-muted uppercase hover:text-ink lg:flex"
       >
         Scroll
         <span
@@ -63,9 +59,9 @@ function Hero() {
 
 function Profile() {
   const rows = [
-    { term: "Name", value: profile.nameJa },
-    { term: "Belong to", value: profile.affiliation },
-    { term: "Job Hunting", value: profile.role },
+    { term: "Name", value: profile.nameJa, large: true },
+    { term: "Belong to", value: profile.affiliation, large: true },
+    { term: "Job Hunting", value: profile.role, large: true },
     { term: "Skills", value: <TagList items={profile.skills} /> },
     { term: "Strength", value: profile.catchcopy },
   ];
@@ -75,35 +71,34 @@ function Profile() {
       className="border-t border-line bg-surface py-20 lg:py-28"
     >
       <Container>
-        <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4 lg:pt-4">
-            <Heading level={2} size="xl" id="profile-title">
-              自己紹介
-            </Heading>
-          </Reveal>
-          <Reveal delay={1} className="lg:col-span-8">
+        <SplitGrid
+          className="gap-y-10"
+          heading={
+            <Reveal>
+              <Heading level={2} size="top" id="profile-title" className="pt-4">
+                自己紹介
+              </Heading>
+            </Reveal>
+          }
+        >
+          <Reveal delay={1}>
             <dl>
               {rows.map((row) => (
                 <div key={row.term} className="pt-8 first:pt-0">
-                  <dt className="text-sm font-semibold uppercase tracking-[0.17em] text-ink-muted">
-                    {row.term}
-                  </dt>
-                  <dd className="pt-4 text-base leading-9 text-ink text-ja">
+                  <dt className={labelStyle}>{row.term}</dt>
+                  <dd
+                    className={`pt-4 text-base leading-9 text-ink text-ja ${row.large ? "lg:text-xl lg:leading-9" : ""}`}
+                  >
                     {row.value}
                   </dd>
                 </div>
               ))}
             </dl>
-            <Button
-              href={paths.aboutMe}
-              size="lg"
-              trailingIcon={arrowRight}
-              className="mt-12"
-            >
+            <PrimaryButton href={paths.aboutMe} className="mt-12">
               About me
-            </Button>
+            </PrimaryButton>
           </Reveal>
-        </div>
+        </SplitGrid>
       </Container>
     </section>
   );
@@ -113,7 +108,10 @@ function WorkFeature({ work, index }: { work: Work; index: number }) {
   const number = String(index + 1).padStart(2, "0");
   const total = String(works.length).padStart(2, "0");
   return (
-    <li className="flex items-center border-t border-line py-14 lg:min-h-[40rem] lg:py-20">
+    <li
+      style={themeStyle(work.theme)}
+      className="flex items-center border-t border-line py-14 lg:min-h-[640px] lg:py-20"
+    >
       <Reveal className="w-full">
         <Link
           href={paths.work(work.slug)}
@@ -125,29 +123,20 @@ function WorkFeature({ work, index }: { work: Work; index: number }) {
             </div>
           </div>
           <div>
-            <p className="text-sm font-semibold tracking-[0.1em] text-accent">
+            <p className="text-sm leading-5 font-bold tracking-[1.4px] text-(--main)">
               {number}
               <span className="text-ink-muted"> / {total}</span>
             </p>
-            <h3 className="pt-4 text-2xl font-bold leading-[1.29] text-ink transition-colors text-ja group-hover:text-accent sm:text-[2rem]">
+            <Heading level={3} className="pt-4 tracking-[-0.75px]">
               {work.title}
-            </h3>
+            </Heading>
             <p className="pt-4 text-base leading-8 text-ink-muted text-ja lg:min-h-20">
               {work.summary}
             </p>
-            <TagList items={work.tags} tone="accent" className="pt-6" />
-            <span className="flex items-center gap-4 pt-10 text-sm font-medium text-accent">
-              <span className="border-b border-transparent group-hover:border-current">
-                作品を見る
-              </span>
-              <span className="flex size-10 items-center justify-center rounded-full border border-accent/30 transition-colors duration-300 group-hover:bg-accent">
-                <img
-                  src={arrowRightInk}
-                  alt=""
-                  className="group-hover:brightness-0 group-hover:invert"
-                />
-              </span>
-            </span>
+            <TagList items={work.tags} tone="theme" className="pt-6" />
+            <div className="pt-7 lg:pt-[46px]">
+              <ViewWorkButton />
+            </div>
           </div>
         </Link>
       </Reveal>
@@ -159,11 +148,11 @@ function Works() {
   return (
     <section id="works" aria-labelledby="works-title" className="pt-20 lg:pt-28">
       <Container>
-        <Reveal className="flex items-end justify-between gap-6">
-          <Heading level={2} size="xl" id="works-title">
+        <Reveal className="flex items-end justify-between gap-6 pb-4">
+          <Heading level={2} size="top" id="works-title" className="pt-4">
             作品一覧
           </Heading>
-          <p className="text-sm font-medium text-ink-muted">
+          <p className="text-sm leading-5 tracking-[0.3px] text-ink-muted">
             {works.length} projects
           </p>
         </Reveal>
@@ -178,22 +167,6 @@ function Works() {
 }
 
 function Contact() {
-  const items = [
-    {
-      label: "GitHub",
-      value: profile.github.replace("https://", ""),
-      href: profile.github,
-      icon: contactGithub,
-      external: true,
-    },
-    {
-      label: "Gmail",
-      value: profile.email,
-      href: `mailto:${profile.email}`,
-      icon: contactMail,
-      external: false,
-    },
-  ];
   return (
     <section
       id="contact"
@@ -201,47 +174,20 @@ function Contact() {
       className="border-t border-line bg-surface py-20 lg:py-28"
     >
       <Container>
-        <div className="grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <Heading level={2} size="xl" id="contact-title">
-              連絡先
-            </Heading>
+        <SplitGrid
+          className="gap-y-10"
+          heading={
+            <Reveal>
+              <Heading level={2} size="top" id="contact-title" className="pt-4">
+                連絡先
+              </Heading>
+            </Reveal>
+          }
+        >
+          <Reveal delay={1}>
+            <ContactList />
           </Reveal>
-          <Reveal delay={1} className="lg:col-span-8">
-            <ul className="divide-y divide-line border-y border-line">
-              {items.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    external={item.external}
-                    className="group flex items-center gap-5 py-7 sm:gap-8"
-                  >
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-on-accent">
-                      <img
-                        src={item.icon}
-                        alt=""
-                        className="group-hover:brightness-0 group-hover:invert"
-                      />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold uppercase tracking-[0.17em] text-ink-muted">
-                        {item.label}
-                      </span>
-                      <span className="mt-1 block break-all text-base font-medium leading-7 text-ink transition-colors group-hover:text-accent">
-                        {item.value}
-                      </span>
-                    </span>
-                    <img
-                      src={contactArrow}
-                      alt=""
-                      className="shrink-0 transition-transform duration-300 ease-calm group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
+        </SplitGrid>
       </Container>
     </section>
   );
