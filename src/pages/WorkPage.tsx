@@ -1,17 +1,27 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import clsx from "clsx";
-import backIcon from "../assets/icons/back.svg";
-import chevron from "../assets/icons/chevron-muted.svg";
-import listChevron from "../assets/icons/chevron-list.svg";
-import githubIcon from "../assets/icons/github.svg";
-import DesignThinking from "../components/work/DesignThinking";
+import chevron from "../assets/icons/chevron.svg";
+import {
+  BackButton,
+  GithubButton,
+  SiteButton,
+} from "../components/ui/Button";
+import Carousel from "../components/ui/Carousel";
 import { WorkBand } from "../components/ui/DeviceMockup";
+import Icon from "../components/ui/Icon";
+import { Container, SplitGrid } from "../components/ui/Layout";
 import Link from "../components/ui/Link";
 import Reveal from "../components/ui/Reveal";
 import { TagList } from "../components/ui/Tag";
-import { Heading } from "../components/ui/Typography";
-import { Container } from "../components/ui/Layout";
-import { getAdjacentWorks, type Work } from "../data/works";
+import { Heading, Text } from "../components/ui/Typography";
+import DesignThinking from "../components/work/DesignThinking";
+import FeatureVideo from "../components/work/FeatureVideo";
+import {
+  getAdjacentWorks,
+  themeStyle,
+  type Work,
+  type WorkFeature,
+} from "../data/works";
 import { paths } from "../lib/router";
 
 /** Two-column content block: heading on the left (PC), body on the right. */
@@ -25,26 +35,20 @@ function DetailSection({
   children: ReactNode;
 }) {
   return (
-    <section
-      aria-labelledby={id}
-      className="border-t border-(--line) py-16 lg:py-20"
-    >
-      <div className="grid gap-x-6 gap-y-8 lg:grid-cols-12">
-        <Reveal className="lg:col-span-4">
-          <Heading level={2} size="lg" id={id} className="lg:pt-3">
-            {title}
-          </Heading>
-        </Reveal>
-        <Reveal delay={1} className="min-w-0 lg:col-span-8">
-          {children}
-        </Reveal>
-      </div>
+    <section aria-labelledby={id} className="border-t border-(--line) py-20">
+      <SplitGrid
+        heading={
+          <Reveal>
+            <Heading level={2} id={id} className="pt-3">
+              {title}
+            </Heading>
+          </Reveal>
+        }
+      >
+        <Reveal delay={1}>{children}</Reveal>
+      </SplitGrid>
     </section>
   );
-}
-
-function Body({ children }: { children: ReactNode }) {
-  return <p className="text-base leading-9 text-ink text-ja">{children}</p>;
 }
 
 function Blocks({
@@ -61,13 +65,13 @@ function Blocks({
         <li key={item.title}>
           <p
             className={clsx(
-              "font-bold text-[#1a1c1c] text-ja",
+              "font-bold text-ink text-ja",
               small ? "text-sm leading-7" : "text-2xl leading-8",
             )}
           >
             {item.title}
           </p>
-          <p className="pt-1.5 text-base leading-[1.875] text-[#545954] text-ja">
+          <p className="pt-1.5 text-base leading-7 text-ink-muted text-ja">
             {item.text}
           </p>
         </li>
@@ -76,15 +80,25 @@ function Blocks({
   );
 }
 
+/** "View the site" and GitHub. */
+function SiteButtons({ work, className }: { work: Work; className?: string }) {
+  return (
+    <div className={clsx("flex gap-3", className)}>
+      <SiteButton href={work.detail.siteUrl} />
+      <GithubButton href={work.detail.githubUrl} />
+    </div>
+  );
+}
+
 function Overview({ work }: { work: Work }) {
   const { overview } = work.detail;
   return (
-    <Reveal>
+    <Reveal className="max-sm:-mx-6 max-lg:sm:-mx-10">
       <section
         aria-label="概要"
-        className="flex flex-col gap-10 rounded-lg border-t border-(--overview-line) pb-14 pt-8 leading-[1.625] lg:flex-row lg:justify-end lg:gap-[148px] lg:pb-[62px]"
+        className="flex flex-col gap-10 rounded-lg border-t border-(--border) px-6 pb-14 pt-8 text-base leading-7 sm:px-10 lg:flex-row lg:gap-[148px] lg:px-0 lg:pb-16"
       >
-        <dl className="grid shrink-0 grid-cols-[auto_1fr] content-start gap-x-9 gap-y-5 font-medium">
+        <dl className="grid shrink-0 grid-cols-[auto_1fr] content-start gap-x-9 gap-y-5 lg:max-w-[420px]">
           <dt className="text-ink-muted">制作期間</dt>
           <dd className="whitespace-pre-line">{overview.period}</dd>
           <dt className="text-ink-muted">開発形態</dt>
@@ -102,11 +116,11 @@ function Overview({ work }: { work: Work }) {
           <dd className="text-ja">{overview.role}</dd>
         </dl>
         <div className="min-w-0 flex-1">
-          <h2 className="font-medium text-ink-muted">使用技術</h2>
-          <dl className="space-y-4 pt-4">
+          <h2 className="text-ink-muted">使用技術</h2>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-4 pt-4">
             {overview.tech.map((group) => (
-              <div key={group.label} className="flex items-start gap-3">
-                <dt className="shrink-0 text-sm font-medium leading-7 text-ink-muted">
+              <div key={group.label} className="contents">
+                <dt className="text-sm leading-7 text-ink-muted">
                   {group.label}
                 </dt>
                 <dd>
@@ -116,106 +130,133 @@ function Overview({ work }: { work: Work }) {
             ))}
           </dl>
         </div>
+        <SiteButtons work={work} className="lg:hidden" />
       </section>
     </Reveal>
   );
 }
 
-function Features({ work }: { work: Work }) {
-  const { features } = work.detail;
-  const two = features.length === 4;
+/** Technology diagram, with its own arrangement for phones. */
+function StackDiagram({ stack }: { stack: Work["detail"]["stack"] }) {
+  const { pc, sp, alt } = stack;
   return (
-    <section
-      aria-labelledby="features-title"
-      className="border-t border-(--line) py-16 lg:py-20"
-    >
-      <Reveal>
-        <Heading level={2} size="lg" id="features-title" className="lg:pt-3">
-          主な機能
-        </Heading>
-      </Reveal>
-      <ul
-        className={clsx(
-          "grid gap-6 pt-10",
-          two ? "md:grid-cols-2" : "md:grid-cols-3",
-        )}
-      >
-        {features.map((feature, index) => {
-          const { crop } = feature.image;
-          return (
-            <li key={feature.title}>
-              <Reveal
-                delay={((index % 3) + 1) as 1 | 2 | 3}
-                className="h-full"
-              >
-                <article className="flex h-full flex-col rounded-lg border border-(--line) bg-surface p-4">
-                  <div
-                    className="relative overflow-hidden rounded-lg bg-(--placeholder)"
-                    style={{ aspectRatio: work.featureRatio }}
-                  >
-                    <img
-                      src={feature.image.src}
-                      alt={feature.image.alt}
-                      loading="lazy"
-                      className={clsx(
-                        "absolute left-0 w-full object-cover",
-                        !crop && "top-0 h-full",
-                      )}
-                      style={
-                        crop && {
-                          height: `${crop.height}%`,
-                          top: `${crop.top}%`,
-                        }
-                      }
-                    />
-                  </div>
-                  <div className="px-3 pb-3 pt-6">
-                    <p className="text-sm font-semibold leading-[18px] tracking-[0.09em] text-(--strong)">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="pt-2 text-2xl font-bold leading-8 text-ink text-ja">
-                      {feature.title}
-                    </h3>
-                    <p className="pt-2 text-base leading-[1.42] text-ink-muted text-ja">
-                      {feature.description}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <picture>
+      <source
+        media="(min-width: 40rem)"
+        srcSet={pc.src}
+        width={pc.width}
+        height={pc.height}
+      />
+      <img
+        src={sp.src}
+        width={sp.width}
+        height={sp.height}
+        alt={alt}
+        loading="lazy"
+        className="mx-auto mt-10 h-auto w-full max-w-[400px] sm:max-w-none"
+      />
+    </picture>
   );
 }
 
-/** "View the site" and GitHub, shown beside the title and again at the end. */
-function SiteButtons({ work, className }: { work: Work; className?: string }) {
-  const action =
-    "flex h-11 items-center justify-center gap-2 rounded-full border px-7 text-sm font-medium tracking-[0.03em] transition-colors";
+/** The screen at the top of a feature card: a recording or a screenshot. */
+function FeatureMedia({
+  feature,
+  ratio,
+}: {
+  feature: WorkFeature;
+  ratio: string;
+}) {
+  const frame = "relative overflow-hidden rounded-lg bg-(--tag-bg)";
+
+  if (feature.video) {
+    return (
+      <FeatureVideo video={feature.video} title={`${feature.title}の操作動画`} />
+    );
+  }
+
+  const { src, alt, crop } = feature.image;
   return (
-    <div className={clsx("flex flex-wrap gap-3", className)}>
-      <Link
-        href={work.detail.siteUrl}
-        external
+    <div className={frame} style={{ aspectRatio: ratio }}>
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
         className={clsx(
-          action,
-          "border-(--main) text-(--accent-text) hover:bg-(--placeholder)",
+          "absolute left-0 w-full object-cover",
+          !crop && "top-0 h-full",
         )}
-      >
-        サイトを見る
-        <img src={work.siteIcon} alt="" />
-      </Link>
-      <Link
-        href={work.detail.githubUrl}
-        external
-        className={clsx(action, "border-ink text-ink hover:bg-subtle")}
-      >
-        <img src={githubIcon} alt="" />
-        GitHub
-      </Link>
+        style={
+          crop && { height: `${crop.height}%`, top: `${crop.top}%` }
+        }
+      />
     </div>
+  );
+}
+
+function FeatureCard({
+  feature,
+  index,
+  ratio,
+}: {
+  feature: WorkFeature;
+  index: number;
+  ratio: string;
+}) {
+  return (
+    <article className="flex w-full flex-col rounded-lg border border-(--line) bg-surface p-4">
+      <FeatureMedia feature={feature} ratio={ratio} />
+      <div className="px-3 pb-3 pt-6">
+        <p className="text-sm leading-5 font-bold tracking-[1.2px] text-(--tag-text)">
+          {String(index + 1).padStart(2, "0")}
+        </p>
+        <h3 className="pt-2 text-2xl leading-8 font-bold text-ink text-ja">
+          {feature.title}
+        </h3>
+        <p className="pt-2 text-base leading-6 text-ink-muted text-ja">
+          {feature.description}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/** Feature cards: side by side on PC, one at a time on phones. */
+function Features({ work }: { work: Work }) {
+  const { features } = work.detail;
+  return (
+    <section
+      aria-labelledby="features-title"
+      className="border-t border-(--line) py-20"
+    >
+      <Reveal>
+        <Heading level={2} id="features-title" className="pt-3">
+          主な機能
+        </Heading>
+      </Reveal>
+      <Reveal delay={1} className="pt-10">
+        <Carousel
+          label="主な機能"
+          pc="grid"
+          gridClass={
+            features.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"
+          }
+          // Same box as the card's picture, so the buttons sit at its middle.
+          buttonArea="inset-x-[17px] top-[17px] *:-mx-[13px]"
+          buttonAreaStyle={{ aspectRatio: work.featureRatio }}
+          items={features.map((feature, index) => ({
+            key: feature.title,
+            content: (
+              <FeatureCard
+                feature={feature}
+                index={index}
+                ratio={work.featureRatio}
+              />
+            ),
+          }))}
+        />
+      </Reveal>
+    </section>
   );
 }
 
@@ -228,7 +269,7 @@ function WorkPager({ work }: { work: Work }) {
   return (
     <nav
       aria-label="作品ナビゲーション"
-      className="border-t border-(--line) py-16 lg:py-20"
+      className="border-t border-(--line) py-20"
     >
       <ul className="grid gap-4 sm:grid-cols-2 sm:gap-x-6">
         {cards.map(({ dir, label, target }) =>
@@ -240,22 +281,21 @@ function WorkPager({ work }: { work: Work }) {
               <Link
                 href={paths.work(target.slug)}
                 className={clsx(
-                  "group flex h-full items-center gap-5 rounded-xl border border-(--line) bg-surface p-6 transition-colors hover:border-(--main)",
+                  "flex h-full items-center gap-5 rounded-xl border border-(--border) bg-surface p-[23px] text-ink-muted transition-colors hover:border-(--main)",
                   dir === "next" && "flex-row-reverse text-right",
                 )}
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--icon-line)">
-                  <img
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-(--border)">
+                  <Icon
                     src={chevron}
-                    alt=""
-                    className={dir === "prev" ? "rotate-180" : undefined}
+                    className={clsx("size-5", dir === "prev" && "rotate-180")}
                   />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold leading-[18px] tracking-[0.13em] text-ink-muted">
+                  <span className="block text-sm leading-5 font-bold tracking-[1.8px]">
                     {label}
                   </span>
-                  <span className="block pt-1 text-base font-bold leading-[1.8] text-ink text-ja">
+                  <span className="block pt-1 text-base leading-7 font-bold text-ink text-ja">
                     {target.title}
                   </span>
                 </span>
@@ -264,14 +304,8 @@ function WorkPager({ work }: { work: Work }) {
           ) : null,
         )}
       </ul>
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-12">
-        <Link
-          href={paths.works}
-          className="flex h-11 items-center gap-2 rounded-full border border-(--icon-line) bg-surface px-5 text-sm font-medium tracking-[0.025em] text-ink transition-colors hover:border-(--main)"
-        >
-          <img src={listChevron} alt="" className="rotate-180" />
-          一覧に戻る
-        </Link>
+      <div className="flex flex-col items-center gap-4 pt-12 sm:flex-row sm:justify-between">
+        <BackButton href={paths.works} className="max-sm:order-last" />
         <SiteButtons work={work} />
       </div>
     </nav>
@@ -280,52 +314,26 @@ function WorkPager({ work }: { work: Work }) {
 
 /** Work page template, coloured by the work's theme. */
 export default function WorkPage({ work }: { work: Work }) {
-  const { detail, theme } = work;
-  const colors = {
-    "--main": theme.main,
-    "--accent-text": theme.accentText,
-    "--strong": theme.strong,
-    "--tag-bg": theme.tagBg,
-    "--tag-text": theme.tagText,
-    "--placeholder": theme.placeholder,
-    "--line": theme.line,
-    "--overview-line": theme.overviewLine,
-    "--icon-line": theme.iconLine,
-  } as CSSProperties;
+  const { detail } = work;
 
   return (
-    <article style={colors}>
+    <article style={themeStyle(work.theme)}>
       <Container>
-        <header className="pt-12 lg:pt-20">
+        <header className="pt-12 lg:pt-[104px]">
           <Reveal>
-            <Link
-              href={paths.works}
-              className="inline-flex h-11 items-center gap-2.5 rounded-full border border-(--main) bg-surface px-5 text-sm font-medium tracking-[0.025em] text-ink transition-colors hover:bg-(--placeholder)"
-            >
-              <img src={backIcon} alt="" />
-              一覧に戻る
-            </Link>
-          </Reveal>
-          <Reveal delay={1} className="pt-10">
-            <div className="grid gap-x-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+            <div className="flex items-center justify-between gap-6">
               <Heading
                 level={1}
-                size="display"
-                className={clsx(
-                  "min-w-0 break-words",
-                  work.compactTitle && "lg:!text-6xl lg:!leading-[1.5]",
-                )}
+                size={work.compactTitle ? "displayCompact" : "display"}
+                className="min-w-0 break-words"
               >
                 {work.title}
               </Heading>
-              <SiteButtons
-                work={work}
-                className="order-last pb-8 lg:order-none lg:pb-0"
-              />
-            <p className="pb-6 pt-4 text-base leading-[1.625] text-ink-muted text-ja lg:col-span-2 lg:pb-8">
+              <SiteButtons work={work} className="max-lg:hidden" />
+            </div>
+            <p className="pb-14 pt-4 text-base leading-7 text-ink-muted text-ja lg:pb-8">
               {detail.lead}
             </p>
-            </div>
           </Reveal>
         </header>
 
@@ -336,13 +344,13 @@ export default function WorkPage({ work }: { work: Work }) {
         <WorkBand work={work} />
       </Reveal>
 
-      <Container className="pt-16 lg:pt-[164px]">
+      <Container className="pt-[72px]">
         <DetailSection id="background-title" title="制作背景・課題">
-          <Body>{detail.background}</Body>
+          <Text>{detail.background}</Text>
         </DetailSection>
         {detail.origin && (
           <DetailSection id="origin-title" title="原体験">
-            <Body>{detail.origin}</Body>
+            <Text>{detail.origin}</Text>
           </DetailSection>
         )}
         {detail.designThinking && (
@@ -351,11 +359,12 @@ export default function WorkPage({ work }: { work: Work }) {
           </DetailSection>
         )}
         <DetailSection id="tech-reasons-title" title="技術選定の理由">
-          <Body>{detail.techReasons}</Body>
+          <Text>{detail.techReasons}</Text>
+          <StackDiagram stack={detail.stack} />
         </DetailSection>
         <Features work={work} />
         <DetailSection id="highlights-title" title="工夫した点・こだわり">
-          <Body>{detail.highlights}</Body>
+          <Text>{detail.highlights}</Text>
         </DetailSection>
         {detail.challenges && (
           <DetailSection id="challenges-title" title="課題と解決方法">
@@ -364,7 +373,7 @@ export default function WorkPage({ work }: { work: Work }) {
         )}
         {detail.results && (
           <DetailSection id="results-title" title="成果・反応">
-            <Body>{detail.results}</Body>
+            <Text>{detail.results}</Text>
           </DetailSection>
         )}
         {detail.retrospective && (
@@ -372,7 +381,7 @@ export default function WorkPage({ work }: { work: Work }) {
             id="retrospective-title"
             title={detail.retrospective.title}
           >
-            <Body>{detail.retrospective.text}</Body>
+            <Text>{detail.retrospective.text}</Text>
           </DetailSection>
         )}
         <DetailSection id="history-title" title="制作時期・更新履歴">

@@ -1,35 +1,39 @@
-import Link from '../ui/Link'
-import githubIcon from '../../assets/icons/footer-github.svg'
-import mailIcon from '../../assets/icons/footer-mail.svg'
-import { Container } from '../ui/Layout'
-import { profile } from '../../data/profile'
+import facebookIcon from "../../assets/icons/footer-facebook.svg";
+import githubIcon from "../../assets/icons/footer-github.svg";
+import { profile } from "../../data/profile";
+import Icon from "../ui/Icon";
+import { Container } from "../ui/Layout";
+import Link from "../ui/Link";
+
+const links = [
+  { label: "GitHub", href: profile.github, icon: githubIcon },
+  { label: "Facebook", href: profile.facebook, icon: facebookIcon },
+];
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-(--footer-line) bg-canvas">
-      <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm font-bold tracking-wide text-ink">
-          {profile.nameJa}
-          <span className="ml-3 font-medium tracking-wider text-ink-muted">{profile.nameEn}</span>
-        </p>
-        <ul className="flex items-center gap-6 text-sm">
-          <li>
-            <Link href={profile.github} external variant="nav" className="inline-flex items-center gap-2">
-              <img src={githubIcon} alt="" />
-              GitHub
-            </Link>
-          </li>
-          <li>
-            <Link href={`mailto:${profile.email}`} variant="nav" className="inline-flex items-center gap-2">
-              <img src={mailIcon} alt="" />
-              Mail
-            </Link>
-          </li>
+    <footer
+      id="site-footer"
+      className="border-t border-line bg-canvas text-sm leading-5 tracking-[0.3px] text-ink-muted"
+    >
+      <Container className="flex h-[99px] items-center justify-between gap-2">
+        <p className="min-[390px]:whitespace-nowrap">@{profile.nameEn}</p>
+        <ul className="flex items-center gap-5 min-[390px]:gap-6">
+          {links.map((link) => (
+            <li key={link.label} className="flex">
+              <Link
+                href={link.href}
+                external
+                variant="nav"
+                className="inline-flex items-center gap-1.5"
+              >
+                <Icon src={link.icon} className="size-4" />
+                {link.label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </Container>
-      <Container className="pb-8">
-        <p className="text-sm text-ink-muted">© {profile.nameEn}</p>
-      </Container>
     </footer>
-  )
+  );
 }
