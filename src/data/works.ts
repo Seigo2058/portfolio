@@ -1,72 +1,193 @@
-import allerqualAllergies from "../assets/works/allerqual-allergies.webp";
-import allerqualCapture from "../assets/works/allerqual-capture.webp";
-import allerqualDetail from "../assets/works/allerqual-detail.webp";
-import allerqualPc from "../assets/works/allerqual-pc.webp";
-import allerqualSp from "../assets/works/allerqual-sp.webp";
-import ebetsuForest from "../assets/works/ebetsu-forest.webp";
-import ebetsuHome from "../assets/works/ebetsu-home.webp";
-import ebetsuLife from "../assets/works/ebetsu-life.webp";
-import ebetsuPc from "../assets/works/ebetsu-pc.webp";
-import higumaCause from "../assets/works/higuma-cause.webp";
-import higumaEcology from "../assets/works/higuma-ecology.webp";
-import higumaMeasures from "../assets/works/higuma-measures.webp";
-import higumaPc from "../assets/works/higuma-pc.webp";
-import pattoTsugakuPc from "../assets/works/patto-tsugaku-pc.webp";
-import pattoTsugakuRoutes from "../assets/works/patto-tsugaku-routes.webp";
-import pattoTsugakuSchedule from "../assets/works/patto-tsugaku-schedule.webp";
-import pattoTsugakuTimetable from "../assets/works/patto-tsugaku-timetable.webp";
+import type { CSSProperties } from "react";
+import pattoRoutePoster from "../assets/works/videos/patto-route-poster.webp";
+import pattoRouteVideo from "../assets/works/videos/patto-route.mp4";
+import pattoSchedulePoster from "../assets/works/videos/patto-schedule-poster.webp";
+import pattoScheduleVideo from "../assets/works/videos/patto-schedule.mp4";
+import pattoTimetablePoster from "../assets/works/videos/patto-timetable-poster.webp";
+import pattoTimetableVideo from "../assets/works/videos/patto-timetable.mp4";
+import allerqualBand from "../assets/works/thumbs/allerqual-band.webp";
+import allerqualBg from "../assets/works/thumbs/allerqual-bg.webp";
+import allerqualCard from "../assets/works/thumbs/allerqual-card.webp";
+import pattoBand from "../assets/works/thumbs/patto-band.webp";
+import pattoBg from "../assets/works/thumbs/patto-bg.webp";
+import pattoCard from "../assets/works/thumbs/patto-card.webp";
+import higumaBand from "../assets/works/thumbs/higuma-band.webp";
+import higumaBg from "../assets/works/thumbs/higuma-bg.webp";
+import higumaCard from "../assets/works/thumbs/higuma-card.webp";
+import allerqualCapture from "../assets/works/allerqual-screen-capture.webp";
+import higumaHome from "../assets/works/higuma-home.webp";
+import ebetsuBand from "../assets/works/thumbs/ebetsu-band.webp";
+import ebetsuBg from "../assets/works/thumbs/ebetsu-bg.webp";
+import ebetsuCard from "../assets/works/thumbs/ebetsu-card.webp";
+import allerqualAllergies from "../assets/works/allerqual-feature-allergies.webp";
+import allerqualDetail from "../assets/works/allerqual-feature-detail.webp";
+import ebetsuBirds from "../assets/works/ebetsu-feature-birds.webp";
+import ebetsuForest from "../assets/works/ebetsu-feature-forest.webp";
+import ebetsuHome from "../assets/works/ebetsu-feature-home.webp";
+import ebetsuLife from "../assets/works/ebetsu-feature-life.webp";
+import higumaCause from "../assets/works/higuma-feature-cause.webp";
+import higumaEcology from "../assets/works/higuma-feature-ecology.webp";
+import higumaMeasures from "../assets/works/higuma-feature-measures.webp";
+import processEmpathy from "../assets/works/process/empathy.webp";
+import processIdeate from "../assets/works/process/ideate.webp";
+import processMap from "../assets/works/process/map.webp";
+import processPersona from "../assets/works/process/persona.webp";
+import processPrototype from "../assets/works/process/proto.webp";
+import allerqualStackPc from "../assets/works/stack/allerqual-pc.svg";
+import allerqualStackSp from "../assets/works/stack/allerqual-sp.svg";
+import pattoStackPc from "../assets/works/stack/patto-pc.svg";
+import pattoStackSp from "../assets/works/stack/patto-sp.svg";
+import higumaStackPc from "../assets/works/stack/higuma-pc.svg";
+import higumaStackSp from "../assets/works/stack/higuma-sp.svg";
+import ebetsuStackPc from "../assets/works/stack/ebetsu-pc.svg";
+import ebetsuStackSp from "../assets/works/stack/ebetsu-sp.svg";
+import allerqualBandSp from "../assets/works/thumbs/allerqual-band-sp.webp";
+import pattoBandSp from "../assets/works/thumbs/patto-band-sp.webp";
 
 /**
  * Work data. The work page (pages/WorkPage.tsx) is a template driven entirely
- * by `WorkDetail`; add a `detail` object to any work to give it a page.
- * Optional sections render only when they contain content.
+ * by `WorkDetail`. Optional sections render only when they contain content.
  */
 
-export type ImageSlot = {
-  /** Image URL. Leave undefined to show a placeholder. */
-  src?: string;
-  alt: string;
+export type ImageSlot = { src: string; alt: string };
+
+/** Position of an image inside its slot, as % of the slot. */
+export type Crop = {
+  width?: number;
+  height: number;
+  left?: number;
+  top: number;
 };
+
+export type ScreenVideo = { src: string; poster: string };
 
 export type WorkFeature = {
   title: string;
   description: string;
-  image?: ImageSlot;
+} & (
+  | { image: ImageSlot & { crop?: Crop }; video?: never }
+  /** A screen recording shown instead of a picture. */
+  | { video: ScreenVideo; image?: never }
+);
+
+export type ProcessStep = {
+  title: string;
+  text: string;
+  image: ImageSlot & { crop: Crop };
 };
+
+export type DiagramImage = { src: string; width: number; height: number };
 
 export type WorkDetail = {
   lead: string;
-  hero?: ImageSlot;
-  siteUrl?: string;
-  githubUrl?: string;
+  siteUrl: string;
+  githubUrl: string;
   overview: {
     period: string;
-    team: string;
+    team: { role: string; count: string }[];
     role: string;
     tech: { label: string; items: string[] }[];
   };
   background: string;
+  /** 原体験 */
+  origin?: string;
+  designThinking?: ProcessStep[];
+  techReasons: string;
+  /** Diagram of how the technologies fit together. */
+  stack: { pc: DiagramImage; sp: DiagramImage; alt: string };
   features: WorkFeature[];
   highlights: string;
-  // Optional sections — shown only when filled in.
-  techReasons?: string;
-  challenges?: { problem: string; solution: string }[];
-  architecture?: { text?: string; images?: ImageSlot[] };
+  challenges?: { title: string; text: string }[];
   results?: string;
-  retrospective?: string;
+  retrospective?: { title: string; text: string };
+  history: { date: string; text: string }[];
 };
 
-/** Screenshots of the live site at PC (1440×900) and, optionally, smartphone (390×844) widths. */
-export type Thumbnails = { pc: ImageSlot; sp?: ImageSlot };
+/** Colours taken from each product, applied to its list entry and page. */
+export type WorkTheme = {
+  main: string;
+  /** Tags, and the backdrop of feature images. */
+  tagBg: string;
+  /** Tag labels and feature numbers. */
+  tagText: string;
+  /** Rules between sections and around cards. */
+  line: string;
+  /** Rule above the overview, back button and previous / next cards. */
+  border: string;
+  /** Card arrows at the first and last card. */
+  disabledBg: string;
+  disabledLine: string;
+};
+
+/** The theme as CSS variables: `--main`, `--tag-bg`, `--line` … */
+export function themeStyle(theme: WorkTheme) {
+  return {
+    "--main": theme.main,
+    "--tag-bg": theme.tagBg,
+    "--tag-text": theme.tagText,
+    "--line": theme.line,
+    "--border": theme.border,
+    "--disabled-bg": theme.disabledBg,
+    "--disabled-line": theme.disabledLine,
+  } as CSSProperties;
+}
+
+export type Box = { x: number; y: number; width: number; height: number };
+
+/** A background picture and the devices exported in front of it. */
+export type Thumbnail = {
+  background: string;
+  alt: string;
+  /** Home list: devices on a 588 × 368 canvas. */
+  card: { src: string; box: Box };
+  /** Work page band: devices on an 840 × 520 canvas. */
+  band: { src: string; box: Box };
+  /** Phone arrangement of the band, on a 368 × 264 canvas. Omit to scale `band`. */
+  bandSp?: { src: string; box: Box };
+};
 
 export type Work = {
   slug: string;
   title: string;
   summary: string;
   tags: string[];
-  thumbnails?: Thumbnails;
-  detail?: WorkDetail;
+  theme: WorkTheme;
+  thumbnail: Thumbnail;
+  /** Aspect ratio of the feature screenshots, as "width / height". */
+  featureRatio: string;
+  /** Title size on the work page; long titles step down. */
+  compactTitle?: boolean;
+  detail: WorkDetail;
 };
+
+const thumbnails = {
+  allerqual: {
+    background: allerqualBg,
+    card: { src: allerqualCard, box: { x: 84, y: 44, width: 419, height: 296 } },
+    band: { src: allerqualBand, box: { x: -18, y: 0, width: 876, height: 550 } },
+    bandSp: { src: allerqualBandSp, box: { x: -8, y: -4, width: 384, height: 288 } },
+  },
+  patto: {
+    background: pattoBg,
+    card: { src: pattoCard, box: { x: 87, y: 44, width: 412.67, height: 298 } },
+    band: { src: pattoBand, box: { x: -18, y: 0, width: 876, height: 550 } },
+    bandSp: { src: pattoBandSp, box: { x: -8, y: -4, width: 384, height: 288 } },
+  },
+  higuma: {
+    background: higumaBg,
+    card: { src: higumaCard, box: { x: 76, y: 50, width: 435.67, height: 278.67 } },
+    band: { src: higumaBand, box: { x: 0, y: 0, width: 840, height: 538 } },
+  },
+  ebetsu: {
+    background: ebetsuBg,
+    card: { src: ebetsuCard, box: { x: 76, y: 50, width: 435.67, height: 278.67 } },
+    band: { src: ebetsuBand, box: { x: 0, y: 0, width: 840, height: 538 } },
+  },
+};
+
+function thumbnail(key: keyof typeof thumbnails, alt: string): Thumbnail {
+  return { alt, ...thumbnails[key] };
+}
 
 export const works: Work[] = [
   {
@@ -75,58 +196,150 @@ export const works: Work[] = [
     summary:
       "タイの大学との国際ワークショップで制作した、食物アレルギー対応のメニュー確認Webアプリ",
     tags: ["Next.js", "Tailwind CSS", "Supabase", "Gemini API"],
-    thumbnails: {
-      pc: { src: allerqualPc, alt: "ALLERQUAL のPC版トップ画面" },
-      sp: { src: allerqualSp, alt: "ALLERQUAL のスマホ版トップ画面" },
+    theme: {
+      main: "#e98b00",
+      tagBg: "#fff0d8",
+      tagText: "#8a4700",
+      line: "#efdcc5",
+      border: "#d6bda3",
+      disabledBg: "#f8ebdd",
+      disabledLine: "#efdcc5",
     },
+    thumbnail: thumbnail("allerqual", "ALLERQUAL の撮影画面・ホーム画面・料理詳細画面"),
+    featureRatio: "350 / 720",
     detail: {
-      lead: "タイの大学と北海道情報大学の「国際コラボレーションワークショップ」でWebデザインチームとして制作",
+      lead: "タイの大学(RMUTT)と北海道情報大学の「国際コラボレーションワークショップ」に参加し、Webサイト開発チームで制作しました。",
       siteUrl: "https://iwdc-1-allerqual.vercel.app/",
       githubUrl: "https://github.com/Seigo2058/iWDC-1",
       overview: {
         period: "2週間",
-        team: "4人(デザイン2名、コーディング2名)",
-        role: "企画、技術選定、要件定義、コーディング",
+        team: [
+          { role: "デザイナー", count: "×2" },
+          { role: "コーダー", count: "×1" },
+          { role: "AI開発エンジニア", count: "×1" },
+        ],
+        role: "企画・要件定義・技術選定・コーディング",
         tech: [
           {
-            label: "開発",
-            items: [
-              "Next.js",
-              "Tailwind CSS",
-              "Supabase",
-              "Vercel",
-              "Gemini API",
-            ],
+            label: "アプリ側",
+            items: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
           },
+          { label: "AI側", items: ["Python", "FastAPI", "Gemini API"] },
+          { label: "DB", items: ["Supabase", "ChromaDB"] },
+          { label: "インフラ", items: ["Vercel", "Render"] },
           { label: "デザイン", items: ["Figma", "Illustrator"] },
         ],
       },
       background:
-        "ワークショップのテーマはツーリズム。食物アレルギーを持つ人が、現地語のメニュー表や看板しかないレストランでも、食べたい料理を安心して選べるようにすることを目指した",
+        "ワークショップのテーマはツーリズムでした。食物アレルギーや宗教上の理由で食べられない食材がある人が、現地語のメニュー表や看板しかないレストランでも、食べたい料理を安心して選べるようにすることを目指して開発しました。",
+      origin:
+        "北海道情報大学にタイの学生が訪れてワークショップを行った際、大学の食堂で昼食を注文する場面がありました。メニューは日本語と料理のサンプル写真だけで材料や味付けがわからないため、私たちがタイの学生に料理の内容を説明していました。そこで、外国にいるときに、料理の名前や写真だけでは何が入っているのかわからないことが多いと気づき、この課題を解決するプロダクトを制作することにしました。",
+      designThinking: [
+        {
+          title: "共感(Empathize)",
+          text: "原体験をもとに、現地の観光客へのインタビュー項目を考えました。あわせて、自分たちの体験の振り返りと、インターネットでの情報収集も行いました。",
+          image: {
+            src: processEmpathy,
+            alt: "インタビュー項目を整理した付箋ボード",
+            crop: { width: 123.86, height: 110.42, left: -8.81, top: -5.64 },
+          },
+        },
+        {
+          title: "定義(Define)",
+          text: "ペルソナを旅行先のレストランでハラールや子どものアレルギーを避けた料理を選べるかが不安なソムチャイさんと定義しました。この悩みの解決に主眼を置き、How Might Weを「コミュニケーションの壁に悩まされることなく、アレルゲン情報や子ども向けかどうかといった料理の情報を、どのように理解してもらえるでしょうか？」としました。",
+          image: {
+            src: processPersona,
+            alt: "ペルソナと課題をまとめた資料",
+            crop: { width: 125.13, height: 128.8, left: -8.32, top: -20.4 },
+          },
+        },
+        {
+          title: "定義(Define)：共感マップ",
+          text: "さらに共感マップで感情、悩み、得たいことを整理し、課題を明確にしました。",
+          image: {
+            src: processMap,
+            alt: "共感マップ",
+            crop: { width: 121.05, height: 124.6, left: -10.59, top: -14.97 },
+          },
+        },
+        {
+          title: "概念化・アイデア出し(Ideate)",
+          text: "定義した課題をもとに、ユーザーの不安を解消するアイデアや、UI・UXの観点で良いアイデアを出し合いました。出たアイデアは、実現可能かどうかと必要性の高さで、4象限マトリクスに分類しました。",
+          image: {
+            src: processIdeate,
+            alt: "アイデアを分類した4象限マトリクス",
+            crop: { width: 122.44, height: 109.15, left: -14.01, top: -4.51 },
+          },
+        },
+        {
+          title: "試作(Prototype)",
+          text: "決めた機能をもとに、AIで画面のサンプルを作り、要件定義を進めました。並行して、デザインチームがUIのワイヤーフレームを作成しました。",
+          image: {
+            src: processPrototype,
+            alt: "画面のサンプルとワイヤーフレーム",
+            crop: { width: 133.61, height: 119.1, left: -19.72, top: -9.51 },
+          },
+        },
+      ],
+      techReasons:
+        "主な要件は、ユーザーの情報をもとにサイトの内容を動的に変えられること、料理の情報を保存するためにデータベースが必要なこと、開発期間が短いため比較的開発しやすいWebアプリで作ることの3点でした。そこで、以前に使った経験のあるReactベースのフレームワーク、Next.jsを採用しました。データベースは、PostgreSQLで環境構築が容易なSupabaseを選び、ホスティングは、Next.jsとの親和性が高いVercelを採用しました。",
+      stack: {
+        pc: { src: allerqualStackPc, width: 792, height: 372 },
+        sp: { src: allerqualStackSp, width: 342, height: 702 },
+        alt: "ALLERQUALの構成図。アプリ側(Next.js・React・TypeScript・Tailwind、Vercelで稼働)からAI側(FastAPI・Python、Renderで稼働)へ写真を送信し、AI側はGemini APIで写真から料理名を判別する。DB(Supabase・PostgreSQL)を料理名で照合して料理データを受け取り、結果をアプリ側に表示する。",
+      },
       features: [
         {
           title: "撮影画面",
           description:
-            "現地語で書かれたメニュー表や看板をスマホのカメラで撮影できる",
-          image: { src: allerqualCapture, alt: "ALLERQUAL の撮影画面" },
-        },
-        {
-          title: "料理詳細画面",
-          description: "メニュー表から料理名を判別後、料理詳細画面を閲覧できる",
-          image: { src: allerqualDetail, alt: "ALLERQUAL の料理詳細画面" },
+            "現地語で書かれたメニュー表や看板を、スマホのカメラ機能で撮影できます。",
+          image: {
+            src: allerqualCapture,
+            alt: "ALLERQUAL の撮影画面",
+            crop: { height: 106.14, top: -4.42 },
+          },
         },
         {
           title: "アレルギー選択画面",
           description:
-            "自身が持つアレルギーや宗教上の理由で食べられない食材を、21品目の中から選択できる",
+            "自分が持つアレルギーや、宗教上の理由で食べられない食材を、21品目の中から選択できます。",
           image: {
             src: allerqualAllergies,
             alt: "ALLERQUAL のアレルギー選択画面",
+            crop: { height: 287.72, top: -4.41 },
+          },
+        },
+        {
+          title: "料理詳細画面",
+          description:
+            "メニュー表から料理名を判別したあと、料理の詳細を閲覧できます。",
+          image: {
+            src: allerqualDetail,
+            alt: "ALLERQUAL の料理詳細画面",
+            crop: { height: 106.89, top: -4.48 },
           },
         },
       ],
       highlights:
-        "撮影画面と画像切り抜き画面を独自UIとし、使いやすい動作になるよう工夫した",
+        "撮影画面では、オリジナルの撮影UIと画像の切り抜きUIを、使いやすい形にするために動作を工夫しました。",
+      challenges: [
+        {
+          title: "切り抜きの操作感",
+          text: "一番苦労したのは、キャプチャー機能の動作とデータの送信方法です。撮影した画像を切り抜く際の操作感と挙動が、なかなか納得のいく形になりませんでした。AIを活用しながら、細かいスタイルとプログラムを調整して完成させました。",
+        },
+        {
+          title: "データの送信",
+          text: "撮影した画像をそのまま送信すると、画像のフォーマットが原因でシステム側の処理に問題が発生しました。そこで、撮影時にJPEG形式かつ1MB以内に変換してから送信するようにしました。",
+        },
+      ],
+      history: [
+        { date: "2026年8月19日〜8月29日", text: "ワークショップ前半(北海道)" },
+        { date: "2026年9月6日〜9月16日", text: "ワークショップ後半(タイ)" },
+        {
+          date: "2026年10月〜12月",
+          text: "機能の更新(ログイン機能と個人カスタム情報の充実)とデザインの修正",
+        },
+      ],
     },
   },
   {
@@ -134,20 +347,31 @@ export const works: Work[] = [
     title: "パッと見通学",
     summary: "大学の授業で制作したWebアプリ。時間割から毎日の通学ルートを計算",
     tags: ["Next.js", "Tailwind CSS", "Firebase", "TransitAPI"],
-    thumbnails: {
-      pc: { src: pattoTsugakuPc, alt: "パッと見通学 のPC版時間割画面" },
+    theme: {
+      main: "#3f7212",
+      tagBg: "#ecfadd",
+      tagText: "#3a6a10",
+      line: "#dbe8cd",
+      border: "#b9cfa3",
+      disabledBg: "#e3eade",
+      disabledLine: "#d4dfcb",
     },
+    thumbnail: thumbnail("patto", "パッと見通学 の時間割画面・ホーム画面・時刻表画面"),
+    featureRatio: "350 / 760",
     detail: {
       lead: "大学の授業で制作したWebアプリ",
       siteUrl: "https://pattomi-tsugaku.vercel.app/",
       githubUrl: "https://github.com/Seigo2058/pattomi-tsugaku",
       overview: {
         period: "3ヶ月",
-        team: "4人(デザイン2名、コーディング2名)",
-        role: "企画、技術選定、要件定義、コーディング",
+        team: [
+          { role: "デザイナー", count: "×2" },
+          { role: "コーダー", count: "×2" },
+        ],
+        role: "企画・技術選定・要件定義・プログラミング",
         tech: [
           {
-            label: "開発",
+            label: "システム",
             items: [
               "Next.js",
               "Tailwind CSS",
@@ -160,35 +384,53 @@ export const works: Work[] = [
         ],
       },
       background:
-        "大学生は曜日によって通学時間が違い、変則的な予定も入りやすいため、毎日の通学時間を覚えにくい。特に北海道情報大学は本数の限られたバス通学が必須で、バスの時間確認が必要",
+        "大学生は曜日によって通学時間が違い、変則的な予定も入りやすいため、毎日の通学で使うJRやバスの時間を覚えられません。特に北海道情報大学は本数の限られたバスでの通学が必須なため、バスの時間を確認する必要があります。",
+      techReasons:
+        "Webアプリの開発が前提だったため、いくつかのフレームワークを候補に挙げました。開発期間が短いことから、構築が簡単に完了するVercelと相性の良いNext.jsを採用しました。また、Tailwind CSSは、Next.jsのメリットであるServer Componentsと相性が良いため採用しました。",
+      stack: {
+        pc: { src: pattoStackPc, width: 792, height: 268 },
+        sp: { src: pattoStackSp, width: 342, height: 656 },
+        alt: "パッと見通学の構成図。アプリ側(Next.js・React・TypeScript・Tailwind、Vercelで稼働)が、DB(Cloud Firestore)から時刻表・停留所・時限のデータを読み込み、外部APIのTransitAPIで乗換経路を検索して経路の候補を受け取る。",
+      },
       features: [
         {
           title: "時間割からのルート計算",
-          description: "時間割から毎日の通学ルートを計算する機能",
-          image: {
-            src: pattoTsugakuSchedule,
-            alt: "パッと見通学 の1週間の移動スケジュール画面",
-          },
+          description: "時間割から毎日の通学ルートを計算できます。",
+          video: { src: pattoScheduleVideo, poster: pattoSchedulePoster },
         },
         {
           title: "ルートの検索・登録",
-          description: "通学以外のルートを検索して登録する機能",
-          image: {
-            src: pattoTsugakuRoutes,
-            alt: "パッと見通学 のルート検索結果画面",
-          },
+          description: "通学以外のルートを調べて登録できます。",
+          video: { src: pattoRouteVideo, poster: pattoRoutePoster },
         },
         {
           title: "時刻表の計算・登録",
-          description: "通学以外の時刻表を計算して登録する機能",
-          image: {
-            src: pattoTsugakuTimetable,
-            alt: "パッと見通学 の時刻表画面",
-          },
+          description: "通学以外の時刻表を計算して登録できます。",
+          video: { src: pattoTimetableVideo, poster: pattoTimetablePoster },
         },
       ],
       highlights:
-        "既存の乗換アプリでは不便な「時間割に基づくルート登録」を主機能にした。ホーム画面に時間割とMyルートを一覧表示し、毎回検索する手間をなくした",
+        "既存の乗換アプリでは不便な、時間割に基づいたルート登録を主な機能として実装しました。ホーム画面では、設定した時間割やMyルートを一覧で確認できるようにし、新たに検索する必要をなくしました。",
+      challenges: [
+        {
+          title: "外部APIの対応範囲",
+          text: "全国の交通機関の情報を無料で取得できる外部API、TransitAPIを採用しましたが、情報大近郊の交通機関すべてには対応していませんでした。そこで、駅や時刻表の情報を自力で集めました。",
+        },
+        {
+          title: "データの統合とルートの接続",
+          text: "TransitAPIと自力で集めた情報をバックエンド上で統合し、矛盾がない形でルートを接続させるためのロジック設計に苦労しました。",
+        },
+      ],
+      results:
+        "アプリの完成度から、2026年度のゼミ紹介資料に掲載されました。",
+      retrospective: {
+        title: "振り返り",
+        text: "短期間の開発だったため、AIに頼りきりな開発になってしまいました。一方で、初めてのアプリ開発で、開発方法を試行錯誤しながら設計することができました。",
+      },
+      history: [
+        { date: "2026年4月", text: "制作開始" },
+        { date: "2026年7月", text: "完成" },
+      ],
     },
   },
   {
@@ -197,23 +439,32 @@ export const works: Work[] = [
     summary:
       "Webデザインコンテスト応募作品(優秀賞)。ヒグマの生態と問題の原因を伝えるサイト",
     tags: ["HTML", "SCSS", "JavaScript", "GSAP", "p5.js"],
-    thumbnails: {
-      pc: {
-        src: higumaPc,
-        alt: "となりのデカくて不器用なヤツ のPC版トップ画面",
-      },
+    theme: {
+      main: "#90653a",
+      tagBg: "#f6ebdf",
+      tagText: "#6b4520",
+      line: "#e6dacd",
+      border: "#cbb59d",
+      disabledBg: "#eee8e3",
+      disabledLine: "#e5dcd3",
     },
+    thumbnail: thumbnail("higuma", "となりのデカくて不器用なヤツ のトップ画面"),
+    featureRatio: "554 / 312",
+    compactTitle: true,
     detail: {
       lead: "Webデザインコンテスト応募作品(優秀賞)",
       siteUrl: "https://seigo2058.github.io/webcon/",
       githubUrl: "https://github.com/Seigo2058/webcon",
       overview: {
-        period: "4ヶ月",
-        team: "2人(デザイン1名、コーディング1名=本人)。企画・調査・原稿2ヶ月、デザイン2ヶ月、コーディング1ヶ月半",
-        role: "企画、調査、原稿、技術選定、コーディング",
+        period: "4ヶ月\n(企画・調査・原稿3ヶ月、デザイン2ヶ月、\nコーディング1ヶ月半)",
+        team: [
+          { role: "デザイナー", count: "×1" },
+          { role: "コーダー", count: "×1(本人)" },
+        ],
+        role: "企画・調査・原稿・技術選定・コーディング",
         tech: [
           {
-            label: "開発",
+            label: "システム",
             items: ["HTML", "CSS(SCSS)", "JavaScript(GSAP, p5.js)"],
           },
           {
@@ -223,27 +474,65 @@ export const works: Work[] = [
         ],
       },
       background:
-        "ヒグマの問題個体が報じられる中、北海道の若者にヒグマの正しい生態と問題の根本原因をわかりやすく伝えるために制作",
+        "昨今のニュースでヒグマの問題個体が取り沙汰される中、北海道に住む若者に、ヒグマの正しい生態やヒグマ問題の根本的な原因を、正しくわかりやすく説明するために制作しました。",
+      techReasons:
+        "インタラクティブなWebサイトを作るにあたって、ストレスなく読みやすいアニメーションや視覚的な面白さが重要だと考えました。そこで、Webサイトのプレーンな構成にGSAPとp5.jsといったJavaScriptライブラリを導入し、表現の幅を増やしました。",
+      stack: {
+        pc: { src: higumaStackPc, width: 792, height: 268 },
+        sp: { src: higumaStackSp, width: 342, height: 664 },
+        alt: "となりのデカくて不器用なヤツの構成図。開発時にSass(SCSS)で書いたスタイルをCSSに変換し、HTML・CSS・JavaScriptをブラウザで表示する。GSAP(スクロール演出)、p5.js(背景アニメーション)、jQuery(アコーディオン)はCDNで読み込み、GitHub Pagesで公開している。",
+      },
       features: [
         {
+          title: "ホーム",
+          description:
+            "ニュースだけでは見えないヒグマの本当の姿を、イラストで伝える最初の画面です。",
+          image: {
+            src: higumaHome,
+            alt: "となりのデカくて不器用なヤツ のトップ画面",
+          },
+        },
+        {
           title: "ヒグマの生態",
-          description: "ヒグマの生態をBento UIでインタラクティブに解説",
+          description:
+            "ヒグマの生態をBento UIでインタラクティブに解説しています。",
           image: { src: higumaEcology, alt: "ヒグマの生態を解説するBento UI" },
         },
         {
           title: "問題の原因",
           description:
-            "ヒグマ問題の原因をビジュアルとアコーディオンパネルで解説",
+            "ヒグマ問題の原因をビジュアルとアコーディオンパネルで解説しています。",
           image: { src: higumaCause, alt: "ヒグマ問題の原因を解説するパネル" },
         },
         {
           title: "私たちにできる対策",
-          description: "私たちにできるヒグマ対策をインタラクティブに解説",
+          description:
+            "私たちにできるヒグマ対策をインタラクティブに解説しています。",
           image: { src: higumaMeasures, alt: "ヒグマ対策を解説するセクション" },
         },
       ],
       highlights:
-        "既存の記事や動画は正確だが、専門的だったり視覚的に分かりにくく、興味がある人しか見ないコンテンツになっている。そこで、イラストとインタラクティブ要素を多用し、楽しみながら学べることを重視した",
+        "既存の記事や動画は、正確に情報がまとめられているものの、専門的な内容を含む、視覚的にわかりにくいなど、興味がある人が見るコンテンツになっています。そこで、イラストやインタラクティブ要素を多く使い、楽しみながら学べることを重視しました。",
+      challenges: [
+        {
+          title: "専門的な資料の原稿化",
+          text: "北海道庁のヒグマ管理計画や学術論文を、正しく読みやすい構成に落とし込む過程に最も苦労しました。ヒグマに関する専門的な知識が不足していたため、書籍やPDF資料を読み込んで理解を深めました。その上で、ヒグマの生態と北海道が置かれている現状を体系的に理解できるように原稿を構成しました。",
+        },
+        {
+          title: "アニメーションの制御",
+          text: "技術面では、p5.jsのアニメーションを思い通りに発火させ、スムーズな動作を実現することに苦労しました。特に、アニメーションの発火位置やスクロールする長さの調整が難しい部分でした。",
+        },
+      ],
+      results: "北海道情報大学Webデザインコンテスト2026で優秀賞を受賞しました。",
+      retrospective: {
+        title: "振り返りと今後の改善点",
+        text: "ヒグマに関する膨大な資料を集約し、イラストを交えた読みやすい構成にできました。一方で、UI・UXの面でのわかりやすさや操作感には、まだ完成度を高められる部分が多いと感じています。今後は、完了していないレスポンシブ・スマホ版への対応と、さらに詳しく解説する子ページの開発を進めたいです。",
+      },
+      history: [
+        { date: "2026年1月〜3月", text: "企画・調査・原稿" },
+        { date: "2026年3月〜4月", text: "デザイン" },
+        { date: "2026年5月〜6月", text: "コーディング" },
+      ],
     },
   },
   {
@@ -251,53 +540,98 @@ export const works: Work[] = [
     title: "野鳥と暮らす街、江別",
     summary: "大学の授業で制作したWebサイト。江別市への移住を促す提案",
     tags: ["HTML", "CSS", "JavaScript", "GSAP", "Slick.js"],
-    thumbnails: {
-      pc: { src: ebetsuPc, alt: "野鳥と暮らす街、江別 のPC版トップ画面" },
+    theme: {
+      main: "#50772e",
+      tagBg: "#eaf2e1",
+      tagText: "#3c5b20",
+      line: "#d9e2cf",
+      border: "#b5c5a3",
+      disabledBg: "#e6ebe1",
+      disabledLine: "#d8e0d1",
     },
+    thumbnail: thumbnail("ebetsu", "野鳥と暮らす街、江別 のトップ画面"),
+    featureRatio: "554 / 312",
     detail: {
       lead: "大学の授業で制作したWebサイト",
       siteUrl: "https://seigo2058.github.io/EbetsuWithBird/",
       githubUrl: "https://github.com/Seigo2058/EbetsuWithBird",
       overview: {
         period: "3ヶ月",
-        team: "3人(デザイン1名、コーディング1名、撮影1名)",
-        role: "企画、技術選定、要件定義、コーディング",
+        team: [
+          { role: "デザイナー", count: "×1" },
+          { role: "コーダー", count: "×1" },
+          { role: "撮影担当", count: "×1" },
+        ],
+        role: "企画・技術選定・要件定義・コーディング",
         tech: [
           {
-            label: "開発",
+            label: "システム",
             items: ["HTML", "CSS", "JavaScript(GSAP, Slick.js)"],
           },
           { label: "デザイン", items: ["Figma", "Illustrator", "Photoshop"] },
         ],
       },
       background:
-        "授業「Web制作プロジェクト」で、江別市への移住を促進するアイデアを考えてWebサイトを制作した。江別の野幌森林公園にはシマエナガやシマフクロウなど人気の野鳥が多く生息する。野鳥観察を生活の一部にした暮らしを提案する",
+        "大学の授業「Web制作プロジェクト」で、江別市への移住を促進するアイデアを見つけてWebサイトを制作するというテーマに取り組みました。江別市にある野幌森林公園は豊かな自然があり、シマエナガやシマフクロウなど人気のある野鳥が数多く生息しています。野鳥観察の趣味を生活の一部に取り入れた暮らしを提案しています。",
+      techReasons:
+        "保守を考慮しない静的なWebサイトの構築だったため、プレーンなHTML・CSS・JavaScriptで開発しました。画像のスライドショーにはSlick.jsを、画面が固定されるスクロールアニメーションの実現にはGSAPを採用しました。",
+      stack: {
+        pc: { src: ebetsuStackPc, width: 792, height: 268 },
+        sp: { src: ebetsuStackSp, width: 342, height: 392 },
+        alt: "野鳥と暮らす街、江別の構成図。HTML・CSS・JavaScriptを基本に、画像のスライドショーにSlick.js(jQueryプラグイン)、画面を固定するスクロールアニメーションにGSAPのScrollTriggerを使い、GitHub Pagesで公開している。",
+      },
       features: [
         {
           title: "ホーム",
-          description: "江別が野鳥観察に最適で住みやすい理由を解説",
+          description:
+            "江別が野鳥の趣味に最適な理由と、住みやすい理由を解説しています。",
           image: { src: ebetsuHome, alt: "野鳥と暮らす街、江別 のホーム画面" },
+        },
+        {
+          title: "野幌森林公園ページ",
+          description:
+            "野幌森林公園の魅力を、画像や散策コースマップで紹介しています。",
+          image: {
+            src: ebetsuForest,
+            alt: "野鳥と暮らす街、江別 の野幌森林公園ページ",
+          },
         },
         {
           title: "江別で暮らすページ",
           description:
-            "自然に近く、都会と同じような生活も送れる江別の良さを解説",
+            "自然に近く、都会と同じような生活も送れる江別の良さを解説しています。",
           image: {
             src: ebetsuLife,
             alt: "野鳥と暮らす街、江別 の江別で暮らすページ",
           },
         },
         {
-          title: "野幌森林公園ページ",
-          description: "野鳥の住処である野幌森林公園の魅力を解説",
+          title: "野鳥紹介ページ",
+          description: "野幌森林公園に住む野鳥たちを一覧で紹介しています。",
           image: {
-            src: ebetsuForest,
-            alt: "野鳥と暮らす街、江別 の野幌森林公園ページ",
+            src: ebetsuBirds,
+            alt: "野鳥と暮らす街、江別 の野鳥紹介ページ",
           },
         },
       ],
       highlights:
-        "ターゲットは、定年前にセカンドライフの移住先を探している東京在住の50代。この年齢層に合わせて、落ち着いたデザインとアニメーションを選んだ",
+        "ターゲットは、東京で定年退職を控え、セカンドライフを過ごす移住先を探している方々です。50代の年齢層に合わせて、落ち着いたデザインやアニメーションを選択しました。",
+      challenges: [
+        {
+          title: "スライドショーの実装",
+          text: "Slick.jsでスライドショーのアニメーションを作成しましたが、最初はまったく意図した動作にならず、修正に苦労しました。中心の写真が大きくなり、左から右へ野鳥の写真が順番に表示されるようにコーディングしました。",
+        },
+      ],
+      retrospective: {
+        title: "振り返り",
+        text: "江別市への移住という具体的な課題から解決方法となるアイデアを考え、Webサイトのデザインに落とし込む過程は初めてでしたが、良い経験になりました。",
+      },
+      history: [
+        { date: "2025年9月", text: "制作開始" },
+        { date: "2025年10月", text: "アイデア・企画" },
+        { date: "2025年11月〜12月", text: "デザイン" },
+        { date: "2026年1月", text: "コーディング" },
+      ],
     },
   },
 ];
@@ -313,9 +647,4 @@ export function getAdjacentWorks(slug: string) {
     prev: works[index - 1] as Work | undefined,
     next: works[index + 1] as Work | undefined,
   };
-}
-
-/** Link target for a work, or undefined while its page doesn't exist yet. */
-export function workHref(work: Work, build: (slug: string) => string) {
-  return work.detail ? build(work.slug) : undefined;
 }
