@@ -63,7 +63,7 @@ function Profile() {
     { term: "Belong to", value: profile.affiliation, large: true },
     { term: "Job Hunting", value: profile.role, large: true },
     { term: "Skills", value: <TagList items={profile.skills} /> },
-    { term: "Strength", value: profile.catchcopy },
+    { term: "Strength", value: profile.strengths },
   ];
   return (
     <section
@@ -84,10 +84,10 @@ function Profile() {
           <Reveal delay={1}>
             <dl>
               {rows.map((row) => (
-                <div key={row.term} className="pt-8 first:pt-0">
+                <div key={row.term} className="pt-8 first:pt-0 lg:pt-4">
                   <dt className={labelStyle}>{row.term}</dt>
                   <dd
-                    className={`pt-4 text-base leading-9 text-ink text-ja ${row.large ? "lg:text-xl lg:leading-9" : ""}`}
+                    className={`pt-4 text-base leading-9 text-ink text-ja lg:pt-2 ${row.large ? "lg:text-xl lg:leading-9" : ""}`}
                   >
                     {row.value}
                   </dd>
@@ -95,7 +95,7 @@ function Profile() {
               ))}
             </dl>
             <PrimaryButton href={paths.aboutMe} className="mt-12">
-              About me
+              詳しく見る
             </PrimaryButton>
           </Reveal>
         </SplitGrid>
@@ -110,7 +110,7 @@ function WorkFeature({ work, index }: { work: Work; index: number }) {
   return (
     <li
       style={themeStyle(work.theme)}
-      className="flex items-center border-t border-line py-14 lg:min-h-[640px] lg:py-20"
+      className="flex items-center border-t border-line py-14 lg:py-20"
     >
       <Reveal className="w-full">
         <Link
@@ -123,7 +123,7 @@ function WorkFeature({ work, index }: { work: Work; index: number }) {
             </div>
           </div>
           <div>
-            <p className="text-sm leading-5 font-bold tracking-[1.4px] text-(--main)">
+            <p className="text-sm leading-5 font-bold tracking-[1.2px] text-(--main)">
               {number}
               <span className="text-ink-muted"> / {total}</span>
             </p>
