@@ -40,7 +40,7 @@ export default function DesignThinking({ steps }: { steps: ProcessStep[] }) {
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-(--main) text-sm leading-5 font-bold text-on-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-xl leading-8 font-bold text-ink text-ja sm:text-2xl sm:leading-8">
+                <h3 className="text-xl leading-8 font-bold text-ink text-ja-heading sm:text-2xl sm:leading-8">
                   {step.title}
                 </h3>
               </div>

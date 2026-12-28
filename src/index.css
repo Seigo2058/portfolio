@@ -59,7 +59,13 @@
   }
 }
 
+/* Japanese wrapping. Body text breaks anywhere the language allows, so lines
+   fill their width; headings break only between phrases. */
 @utility text-ja {
+  text-wrap: pretty;
+}
+
+@utility text-ja-heading {
   word-break: auto-phrase;
   text-wrap: pretty;
 }

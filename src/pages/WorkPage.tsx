@@ -72,7 +72,7 @@ function Blocks({
         <li key={item.title}>
           <p
             className={clsx(
-              "font-bold text-ink text-ja",
+              "font-bold text-ink text-ja-heading",
               small
                 ? "text-sm leading-7"
                 : "text-xl leading-8 lg:text-2xl lg:leading-8",
@@ -233,7 +233,7 @@ function FeatureCard({
         <p className="text-sm leading-5 font-bold tracking-[1.2px] text-(--tag-text)">
           {String(index + 1).padStart(2, "0")}
         </p>
-        <h3 className="pt-2 text-2xl leading-8 font-bold text-ink text-ja">
+        <h3 className="pt-2 text-2xl leading-8 font-bold text-ink text-ja-heading">
           {feature.title}
         </h3>
         <p className="pt-2 text-base leading-6 text-ink-muted text-ja">
@@ -317,7 +317,7 @@ function WorkPager({ work }: { work: Work }) {
                   <span className="block text-sm leading-5 font-bold tracking-[1.2px]">
                     {label}
                   </span>
-                  <span className="block pt-1 text-base leading-7 font-bold text-ink text-ja">
+                  <span className="block pt-1 text-base leading-7 font-bold text-ink text-ja-heading">
                     {target.title}
                   </span>
                 </span>
