@@ -33,7 +33,7 @@ export function Heading({
     <Tag
       id={id}
       className={clsx(
-        "font-bold text-ink text-ja",
+        "font-bold text-ink text-ja-heading",
         headingSizes[size],
         className,
       )}
