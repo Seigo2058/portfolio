@@ -1,5 +1,29 @@
-import type { ProcessStep } from "../../data/works";
+import clsx from "clsx";
+import type { ImageSlot, Crop, ProcessStep } from "../../data/works";
 import Carousel from "../ui/Carousel";
+
+/** Fills its frame with the cropped picture, or fits the whole picture in it. */
+function StepImage({ src, alt, crop }: ImageSlot & { crop?: Crop }) {
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className={clsx(
+        "absolute max-w-none",
+        !crop && "inset-0 size-full object-contain",
+      )}
+      style={
+        crop && {
+          width: `${crop.width}%`,
+          height: `${crop.height}%`,
+          left: `${crop.left}%`,
+          top: `${crop.top}%`,
+        }
+      }
+    />
+  );
+}
 
 /** The design-thinking steps, one card at a time. */
 export default function DesignThinking({ steps }: { steps: ProcessStep[] }) {
@@ -7,7 +31,6 @@ export default function DesignThinking({ steps }: { steps: ProcessStep[] }) {
     <Carousel
       label="デザインシンキングの流れ"
       pc="slide"
-      buttonArea="inset-x-1 top-[54.5%] -translate-y-1/2 min-[1344px]:-inset-x-14 min-[1344px]:top-1/2"
       items={steps.map((step, i) => ({
         key: step.title,
         content: (
@@ -26,18 +49,7 @@ export default function DesignThinking({ steps }: { steps: ProcessStep[] }) {
               </p>
             </div>
             <div className="relative mx-auto aspect-[550/348] w-full max-w-[550px] overflow-hidden rounded-[4px] sm:mt-auto sm:rounded-lg">
-              <img
-                src={step.image.src}
-                alt={step.image.alt}
-                loading="lazy"
-                className="absolute max-w-none"
-                style={{
-                  width: `${step.image.crop.width}%`,
-                  height: `${step.image.crop.height}%`,
-                  left: `${step.image.crop.left}%`,
-                  top: `${step.image.crop.top}%`,
-                }}
-              />
+              <StepImage {...step.image} />
             </div>
           </article>
         ),

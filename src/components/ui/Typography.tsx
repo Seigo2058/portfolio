@@ -50,4 +50,4 @@ export function Text({ children }: { children: ReactNode }) {
 
 /** Small bold label in spaced capitals. */
 export const labelStyle =
-  "text-sm leading-5 font-bold tracking-[2.4px] text-ink-muted uppercase";
+  "text-sm leading-5 font-bold tracking-[1.2px] text-ink-muted uppercase";

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import clsx from "clsx";
 import chevron from "../assets/icons/chevron.svg";
 import {
@@ -28,10 +28,12 @@ import { paths } from "../lib/router";
 function DetailSection({
   id,
   title,
+  subtitle,
   children,
 }: {
   id: string;
   title: string;
+  subtitle?: string;
   children: ReactNode;
 }) {
   return (
@@ -42,6 +44,11 @@ function DetailSection({
             <Heading level={2} id={id} className="pt-3">
               {title}
             </Heading>
+            {subtitle && (
+              <p className="pt-2 text-sm leading-6 text-ink-muted text-ja">
+                {subtitle}
+              </p>
+            )}
           </Reveal>
         }
       >
@@ -66,7 +73,9 @@ function Blocks({
           <p
             className={clsx(
               "font-bold text-ink text-ja",
-              small ? "text-sm leading-7" : "text-2xl leading-8",
+              small
+                ? "text-sm leading-7"
+                : "text-xl leading-8 lg:text-2xl lg:leading-8",
             )}
           >
             {item.title}
@@ -96,41 +105,43 @@ function Overview({ work }: { work: Work }) {
     <Reveal className="max-sm:-mx-6 max-lg:sm:-mx-10">
       <section
         aria-label="概要"
-        className="flex flex-col gap-10 rounded-lg border-t border-(--border) px-6 pb-14 pt-8 text-base leading-7 sm:px-10 lg:flex-row lg:gap-[148px] lg:px-0 lg:pb-16"
+        className="border-(--border) pb-14 text-base leading-7 max-lg:rounded-lg max-lg:border-t lg:pb-0"
       >
-        <dl className="grid shrink-0 grid-cols-[auto_1fr] content-start gap-x-9 gap-y-5 lg:max-w-[420px]">
-          <dt className="text-ink-muted">制作期間</dt>
-          <dd className="whitespace-pre-line">{overview.period}</dd>
-          <dt className="text-ink-muted">開発形態</dt>
-          <dd>
-            <ul className="space-y-2">
-              {overview.team.map((member) => (
-                <li key={member.role} className="flex gap-4">
-                  <span>{member.role}</span>
-                  <span>{member.count}</span>
-                </li>
-              ))}
-            </ul>
-          </dd>
-          <dt className="text-ink-muted">担当範囲</dt>
-          <dd className="text-ja">{overview.role}</dd>
-        </dl>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-ink-muted">使用技術</h2>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-4 pt-4">
-            {overview.tech.map((group) => (
-              <div key={group.label} className="contents">
-                <dt className="text-sm leading-7 text-ink-muted">
-                  {group.label}
-                </dt>
-                <dd>
-                  <TagList items={group.items} tone="theme" />
-                </dd>
-              </div>
-            ))}
+        <div className="flex flex-col gap-10 rounded-lg border-b border-(--border) px-6 pb-10 pt-8 sm:px-10 lg:flex-row lg:gap-[148px] lg:border-t lg:px-0 lg:pb-8">
+          <dl className="grid shrink-0 grid-cols-[auto_1fr] content-start gap-x-9 gap-y-5 lg:max-w-[420px]">
+            <dt className="text-ink-muted">制作期間</dt>
+            <dd>{overview.period}</dd>
+            <dt className="text-ink-muted">私の担当</dt>
+            <dd className="text-ja">{overview.role}</dd>
+            <dt className="text-ink-muted">開発人数</dt>
+            <dd>
+              <ul className="space-y-2">
+                {overview.team.map((member) => (
+                  <li key={member.role} className="flex gap-4">
+                    <span>{member.role}</span>
+                    <span>{member.count}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </dl>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-ink-muted">使用技術</h2>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-4 pt-4">
+              {overview.tech.map((group) => (
+                <div key={group.label} className="contents">
+                  <dt className="text-sm leading-7 text-ink-muted">
+                    {group.label}
+                  </dt>
+                  <dd>
+                    <TagList items={group.items} tone="theme" />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-        <SiteButtons work={work} className="lg:hidden" />
+        <SiteButtons work={work} className="justify-center pt-10 lg:hidden" />
       </section>
     </Reveal>
   );
@@ -159,6 +170,13 @@ function StackDiagram({ stack }: { stack: Work["detail"]["stack"] }) {
   );
 }
 
+/**
+ * On phones, narrows a tall screen so the whole card fits below the header:
+ * 20rem covers the header, the card's text and the space around the card.
+ */
+const fitScreen =
+  "mx-auto w-full max-md:w-[min(100%,max(15rem,100svh-20rem)*var(--ratio))]";
+
 /** The screen at the top of a feature card: a recording or a screenshot. */
 function FeatureMedia({
   feature,
@@ -167,17 +185,22 @@ function FeatureMedia({
   feature: WorkFeature;
   ratio: string;
 }) {
-  const frame = "relative overflow-hidden rounded-lg bg-(--tag-bg)";
-
   if (feature.video) {
     return (
-      <FeatureVideo video={feature.video} title={`${feature.title}の操作動画`} />
+      <FeatureVideo
+        video={feature.video}
+        title={`${feature.title}の操作動画`}
+        className={fitScreen}
+      />
     );
   }
 
   const { src, alt, crop } = feature.image;
   return (
-    <div className={frame} style={{ aspectRatio: ratio }}>
+    <div
+      className={clsx("relative overflow-hidden rounded-lg", fitScreen)}
+      style={{ aspectRatio: ratio, "--ratio": ratio } as CSSProperties}
+    >
       <img
         src={src}
         alt={alt}
@@ -239,11 +262,10 @@ function Features({ work }: { work: Work }) {
           label="主な機能"
           pc="grid"
           gridClass={
-            features.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"
+            features.length === 4
+              ? "md:auto-rows-fr md:grid-cols-2"
+              : "md:grid-cols-3"
           }
-          // Same box as the card's picture, so the buttons sit at its middle.
-          buttonArea="inset-x-[17px] top-[17px] *:-mx-[13px]"
-          buttonAreaStyle={{ aspectRatio: work.featureRatio }}
           items={features.map((feature, index) => ({
             key: feature.title,
             content: (
@@ -292,7 +314,7 @@ function WorkPager({ work }: { work: Work }) {
                   />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm leading-5 font-bold tracking-[1.8px]">
+                  <span className="block text-sm leading-5 font-bold tracking-[1.2px]">
                     {label}
                   </span>
                   <span className="block pt-1 text-base leading-7 font-bold text-ink text-ja">
@@ -304,7 +326,7 @@ function WorkPager({ work }: { work: Work }) {
           ) : null,
         )}
       </ul>
-      <div className="flex flex-col items-center gap-4 pt-12 sm:flex-row sm:justify-between">
+      <div className="flex flex-col items-center gap-6 pt-12 sm:flex-row sm:justify-between">
         <BackButton href={paths.works} className="max-sm:order-last" />
         <SiteButtons work={work} />
       </div>
@@ -331,7 +353,7 @@ export default function WorkPage({ work }: { work: Work }) {
               </Heading>
               <SiteButtons work={work} className="max-lg:hidden" />
             </div>
-            <p className="pb-14 pt-4 text-base leading-7 text-ink-muted text-ja lg:pb-8">
+            <p className="pb-14 pt-4 text-base leading-7 whitespace-pre-line text-ink-muted text-ja lg:pb-12">
               {detail.lead}
             </p>
           </Reveal>
@@ -354,7 +376,11 @@ export default function WorkPage({ work }: { work: Work }) {
           </DetailSection>
         )}
         {detail.designThinking && (
-          <DetailSection id="design-thinking-title" title="デザインシンキング">
+          <DetailSection
+            id="design-thinking-title"
+            title="制作の過程"
+            subtitle="デザインシンキングのフレームワークを使って"
+          >
             <DesignThinking steps={detail.designThinking} />
           </DetailSection>
         )}
