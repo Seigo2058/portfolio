@@ -28,6 +28,7 @@ import ebetsuLife from "../assets/works/ebetsu-feature-life.webp";
 import higumaCause from "../assets/works/higuma-feature-cause.webp";
 import higumaEcology from "../assets/works/higuma-feature-ecology.webp";
 import higumaMeasures from "../assets/works/higuma-feature-measures.webp";
+import processDesign from "../assets/works/process/design.webp";
 import processEmpathy from "../assets/works/process/empathy.webp";
 import processIdeate from "../assets/works/process/ideate.webp";
 import processMap from "../assets/works/process/map.webp";
@@ -73,7 +74,8 @@ export type WorkFeature = {
 export type ProcessStep = {
   title: string;
   text: string;
-  image: ImageSlot & { crop: Crop };
+  /** Shown whole when it has no `crop`. */
+  image: ImageSlot & { crop?: Crop };
 };
 
 export type DiagramImage = { src: string; width: number; height: number };
@@ -106,13 +108,13 @@ export type WorkDetail = {
 /** Colours taken from each product, applied to its list entry and page. */
 export type WorkTheme = {
   main: string;
-  /** Tags, and the backdrop of feature images. */
+  /** Tags. */
   tagBg: string;
   /** Tag labels and feature numbers. */
   tagText: string;
   /** Rules between sections and around cards. */
   line: string;
-  /** Rule above the overview, back button and previous / next cards. */
+  /** Rules around the overview, back button and previous / next cards. */
   border: string;
   /** Card arrows at the first and last card. */
   disabledBg: string;
@@ -194,7 +196,7 @@ export const works: Work[] = [
     slug: "allerqual",
     title: "ALLERQUAL",
     summary:
-      "タイの大学との国際ワークショップで制作した、食物アレルギー対応のメニュー確認Webアプリ",
+      "タイの大学との国際ワークショップで制作した、宗教・食物アレルギー対応の海外の料理がカメラで簡単に確認できるWebアプリ。",
     tags: ["Next.js", "Tailwind CSS", "Supabase", "Gemini API"],
     theme: {
       main: "#e98b00",
@@ -208,7 +210,7 @@ export const works: Work[] = [
     thumbnail: thumbnail("allerqual", "ALLERQUAL の撮影画面・ホーム画面・料理詳細画面"),
     featureRatio: "350 / 720",
     detail: {
-      lead: "タイの大学(RMUTT)と北海道情報大学の「国際コラボレーションワークショップ」に参加し、Webサイト開発チームで制作しました。",
+      lead: "タイの大学(RMUTT)と北海道情報大学の「国際コラボレーションワークショップ」に参加し、Webサイト開発チームで制作しました。\n宗教・食物アレルギー対応で海外の料理がカメラで簡単に確認できるWebアプリです。",
       siteUrl: "https://iwdc-1-allerqual.vercel.app/",
       githubUrl: "https://github.com/Seigo2058/iWDC-1",
       overview: {
@@ -231,9 +233,9 @@ export const works: Work[] = [
         ],
       },
       background:
-        "ワークショップのテーマはツーリズムでした。食物アレルギーや宗教上の理由で食べられない食材がある人が、現地語のメニュー表や看板しかないレストランでも、食べたい料理を安心して選べるようにすることを目指して開発しました。",
+        "ワークショップのテーマは「ツーリズム」で、観光で発生する問題を解決する課題でした。食物アレルギーや宗教上の理由で食べられない食材がある人が、現地語のメニュー表や看板しかないレストランでも、食べたい料理を安心して選べるようにすることを目指して開発しました。",
       origin:
-        "北海道情報大学にタイの学生が訪れてワークショップを行った際、大学の食堂で昼食を注文する場面がありました。メニューは日本語と料理のサンプル写真だけで材料や味付けがわからないため、私たちがタイの学生に料理の内容を説明していました。そこで、外国にいるときに、料理の名前や写真だけでは何が入っているのかわからないことが多いと気づき、この課題を解決するプロダクトを制作することにしました。",
+        "北海道情報大学にタイの学生が訪れてワークショップを行った際、大学の食堂で昼食を注文する場面がありました。メニューは日本語と料理のサンプル写真だけで材料や味付けがわからないため、私たちがタイの学生に料理の内容を説明していました。そこで、外国にいるときに、料理の名前や写真だけでは何が入っているのかわからないことが多いと気づき、この課題を解決するWebアプリを制作することにしました。",
       designThinking: [
         {
           title: "共感(Empathize)",
@@ -245,8 +247,8 @@ export const works: Work[] = [
           },
         },
         {
-          title: "定義(Define)",
-          text: "ペルソナを旅行先のレストランでハラールや子どものアレルギーを避けた料理を選べるかが不安なソムチャイさんと定義しました。この悩みの解決に主眼を置き、How Might Weを「コミュニケーションの壁に悩まされることなく、アレルゲン情報や子ども向けかどうかといった料理の情報を、どのように理解してもらえるでしょうか？」としました。",
+          title: "定義(Define)：ペルソナ",
+          text: "ペルソナを「旅行先のレストランでハラールや子どものアレルギーを避けた料理を選べるかが不安なソムチャイさん」にしました。このペルソナが「言語の壁に悩まされることなく、アレルゲン情報や子ども向けかといった情報を、得られるようにするには？」を目標として定義しました。",
           image: {
             src: processPersona,
             alt: "ペルソナと課題をまとめた資料",
@@ -255,7 +257,7 @@ export const works: Work[] = [
         },
         {
           title: "定義(Define)：共感マップ",
-          text: "さらに共感マップで感情、悩み、得たいことを整理し、課題を明確にしました。",
+          text: "共感マップでは、「写真や母国語の説明がなく選べない」「店員の呼び方が分からず緊張する」などの声を整理しました。アレルギーや宗教上食べられない物への不安が大きな悩みで、内容を理解して安心して注文したいというニーズが分かりました。",
           image: {
             src: processMap,
             alt: "共感マップ",
@@ -264,7 +266,7 @@ export const works: Work[] = [
         },
         {
           title: "概念化・アイデア出し(Ideate)",
-          text: "定義した課題をもとに、ユーザーの不安を解消するアイデアや、UI・UXの観点で良いアイデアを出し合いました。出たアイデアは、実現可能かどうかと必要性の高さで、4象限マトリクスに分類しました。",
+          text: "定義された課題をもとに、ユーザーの不安を解消する機能や、UI・UXの観点で必要な要素を議論しました。出たアイデアを「実現可能か不可能か・必要性の高さと低さ」で、4象限マトリクスに分類しました。その後、採用したアイデアたちを一つのアプリの機能として、まとめる作業をしました。",
           image: {
             src: processIdeate,
             alt: "アイデアを分類した4象限マトリクス",
@@ -272,8 +274,16 @@ export const works: Work[] = [
           },
         },
         {
+          title: "情報設計・技術選定(Design)",
+          text: "出たアイデアを形にするため、サイトの構成と画面の流れをホワイトボードで整理しました。料理の写真をOCRで読み取り、RAGとLLMで情報を返す仕組みや、Next.js・Firebaseなどの技術構成と役割分担も決め、試作の土台にしました。",
+          image: {
+            src: processDesign,
+            alt: "サイト構成・画面の流れ・技術構成を書いた3枚のホワイトボード",
+          },
+        },
+        {
           title: "試作(Prototype)",
-          text: "決めた機能をもとに、AIで画面のサンプルを作り、要件定義を進めました。並行して、デザインチームがUIのワイヤーフレームを作成しました。",
+          text: "決めた機能をもとにデザインチームがワイヤーフレームを制作しました。私を含めたエンジニアチームはそれぞれの機能が具体的に必要な技術を調査し、要件定義を行いました。",
           image: {
             src: processPrototype,
             alt: "画面のサンプルとワイヤーフレーム",
@@ -282,7 +292,7 @@ export const works: Work[] = [
         },
       ],
       techReasons:
-        "主な要件は、ユーザーの情報をもとにサイトの内容を動的に変えられること、料理の情報を保存するためにデータベースが必要なこと、開発期間が短いため比較的開発しやすいWebアプリで作ることの3点でした。そこで、以前に使った経験のあるReactベースのフレームワーク、Next.jsを採用しました。データベースは、PostgreSQLで環境構築が容易なSupabaseを選び、ホスティングは、Next.jsとの親和性が高いVercelを採用しました。",
+        "主な要件は、「ユーザーの情報をもとにサイトの内容を動的に変えられること」「料理の情報を保存するためにデータベースが必要なこと」「開発期間が短いため比較的開発しやすい言語でWebアプリで作ること」の3点でした。そこで、以前に使った経験のあるReactベースのフレームワーク、Next.jsを採用しました。データベースは、PostgreSQLで環境構築が容易なSupabaseを選び、ホスティングは、Next.jsとの親和性が高いVercelを採用しました。",
       stack: {
         pc: { src: allerqualStackPc, width: 792, height: 372 },
         sp: { src: allerqualStackSp, width: 342, height: 702 },
@@ -292,7 +302,7 @@ export const works: Work[] = [
         {
           title: "撮影画面",
           description:
-            "現地語で書かれたメニュー表や看板を、スマホのカメラ機能で撮影できます。",
+            "現地の言語で書かれたメニュー表や看板を、アプリ内のカメラ機能で撮影します。",
           image: {
             src: allerqualCapture,
             alt: "ALLERQUAL の撮影画面",
@@ -302,7 +312,7 @@ export const works: Work[] = [
         {
           title: "アレルギー選択画面",
           description:
-            "自分が持つアレルギーや、宗教上の理由で食べられない食材を、21品目の中から選択できます。",
+            "自分が持つアレルギー・宗教上の理由で食べられない食材を選択できます。",
           image: {
             src: allerqualAllergies,
             alt: "ALLERQUAL のアレルギー選択画面",
@@ -312,7 +322,7 @@ export const works: Work[] = [
         {
           title: "料理詳細画面",
           description:
-            "メニュー表から料理名を判別したあと、料理の詳細を閲覧できます。",
+            "画像から料理名を判別したあと、料理の詳細を閲覧できます。",
           image: {
             src: allerqualDetail,
             alt: "ALLERQUAL の料理詳細画面",
@@ -321,11 +331,11 @@ export const works: Work[] = [
         },
       ],
       highlights:
-        "撮影画面では、オリジナルの撮影UIと画像の切り抜きUIを、使いやすい形にするために動作を工夫しました。",
+        "撮影画面の使いやすい動作にするために工夫しました。撮影した画像をスムーズに切り抜いて、送信できるように、直感的な操作感を実現しました。",
       challenges: [
         {
           title: "切り抜きの操作感",
-          text: "一番苦労したのは、キャプチャー機能の動作とデータの送信方法です。撮影した画像を切り抜く際の操作感と挙動が、なかなか納得のいく形になりませんでした。AIを活用しながら、細かいスタイルとプログラムを調整して完成させました。",
+          text: "撮影した画像を切り抜く際の要素の挙動とタッチ操作が、なかなか納得のいく形になりませんでした。AIを活用しつつ、細かいスタイルの変更とプログラムを調整して完成させました。",
         },
         {
           title: "データの送信",
@@ -337,7 +347,7 @@ export const works: Work[] = [
         { date: "2026年9月6日〜9月16日", text: "ワークショップ後半(タイ)" },
         {
           date: "2026年10月〜12月",
-          text: "機能の更新(ログイン機能と個人カスタム情報の充実)とデザインの修正",
+          text: "機能の更新(ログイン機能の実装とマイページの追加)・UIUXデザインの修正",
         },
       ],
     },
@@ -345,7 +355,8 @@ export const works: Work[] = [
   {
     slug: "patto-tsugaku",
     title: "パッと見通学",
-    summary: "大学の授業で制作したWebアプリ。時間割から毎日の通学ルートを計算",
+    summary:
+      "大学生の毎日異なる通学時間に合わせて、交通機関のルートと時間を表示できる、大学生のための交通系アプリ。",
     tags: ["Next.js", "Tailwind CSS", "Firebase", "TransitAPI"],
     theme: {
       main: "#3f7212",
@@ -437,7 +448,7 @@ export const works: Work[] = [
     slug: "higuma",
     title: "となりのデカくて不器用なヤツ",
     summary:
-      "Webデザインコンテスト応募作品(優秀賞)。ヒグマの生態と問題の原因を伝えるサイト",
+      "ヒグマの正しい生態とヒグマ問題が起こっている原因を「キャッチーなイラスト」と「インタラクティブな解説」でわかりやすく理解できるWebサイト。",
     tags: ["HTML", "SCSS", "JavaScript", "GSAP", "p5.js"],
     theme: {
       main: "#90653a",
@@ -456,10 +467,10 @@ export const works: Work[] = [
       siteUrl: "https://seigo2058.github.io/webcon/",
       githubUrl: "https://github.com/Seigo2058/webcon",
       overview: {
-        period: "4ヶ月\n(企画・調査・原稿3ヶ月、デザイン2ヶ月、\nコーディング1ヶ月半)",
+        period: "4ヶ月",
         team: [
           { role: "デザイナー", count: "×1" },
-          { role: "コーダー", count: "×1(本人)" },
+          { role: "コーダー", count: "×1" },
         ],
         role: "企画・調査・原稿・技術選定・コーディング",
         tech: [
@@ -538,7 +549,8 @@ export const works: Work[] = [
   {
     slug: "ebetsu",
     title: "野鳥と暮らす街、江別",
-    summary: "大学の授業で制作したWebサイト。江別市への移住を促す提案",
+    summary:
+      "野鳥が好きな人のために江別市への移住を提案するWebサイト。独自に撮影した野鳥の写真を使用し、なぜ江別市なのかを多角的に解説する。",
     tags: ["HTML", "CSS", "JavaScript", "GSAP", "Slick.js"],
     theme: {
       main: "#50772e",

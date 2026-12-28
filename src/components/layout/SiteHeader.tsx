@@ -99,7 +99,7 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-(--header-line) bg-canvas/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
         <Container className="flex h-[63px] items-center justify-between max-md:pr-3">
           <Link
             href={paths.home}

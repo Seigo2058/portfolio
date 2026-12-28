@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import ContactList from "../components/ContactList";
 import { ViewWorkButton } from "../components/ui/Button";
 import { Container, SplitGrid } from "../components/ui/Layout";
+import Link from "../components/ui/Link";
 import Reveal from "../components/ui/Reveal";
 import { TagList } from "../components/ui/Tag";
 import { Heading, Text } from "../components/ui/Typography";
@@ -10,20 +11,11 @@ import {
   aboutPhoto,
   aboutProfile,
   profile,
+  skillLevels,
   timeline,
-  type TimelineTag,
+  type TimelineItem,
 } from "../data/profile";
 import { paths } from "../lib/router";
-
-/** Calm tones built around the deep-green accent. */
-const tagStyles: Record<TimelineTag, { chip: string; dot: string }> = {
-  大学: { chip: "bg-[#e6eee9] text-[#153d2e]", dot: "bg-[#1f5641]" },
-  学外: { chip: "bg-[#e9efe0] text-[#3f5220]", dot: "bg-[#5f7a34]" },
-  プロジェクト: { chip: "bg-[#e0eeee] text-[#1d4d4f]", dot: "bg-[#2f7478]" },
-  イベント: { chip: "bg-[#f1ecdc] text-[#625019]", dot: "bg-[#a08a3a]" },
-  海外: { chip: "bg-[#e3ebf0] text-[#2c4a5f]", dot: "bg-[#4a7189]" },
-  インターン: { chip: "bg-[#ece8e2] text-[#5a4a38]", dot: "bg-[#8a755b]" },
-};
 
 function Block({
   id,
@@ -54,81 +46,143 @@ function Block({
   );
 }
 
-function Timeline() {
-  const [order, setOrder] = useState<"desc" | "asc">("asc");
-  const items = order === "asc" ? timeline : [...timeline].reverse();
+/** Bar colour of each level, lowest first. */
+const levelColors = ["bg-skill-1", "bg-skill-2", "bg-skill-3", "bg-accent"];
 
-  const pill = (active: boolean) =>
-    clsx(
-      "h-8 rounded-full px-4 text-sm leading-5 tracking-[0.3px] transition-colors",
-      active ? "bg-accent text-on-accent" : "text-ink-muted hover:text-ink",
-    );
-
+/**
+ * One bar per skill, filled up to its level in the colour of that level. The
+ * levels are named above the bars, or in a list below them on phones.
+ */
+function SkillChart() {
   return (
     <div>
       <div
-        role="group"
-        aria-label="並び順"
-        className="ml-auto flex w-fit gap-1 rounded-full border border-line-strong bg-surface p-1"
+        aria-hidden="true"
+        className="hidden grid-cols-4 gap-0.5 pb-4 pl-28 text-sm leading-5 text-ink-muted sm:grid"
       >
-        <button
-          type="button"
-          aria-pressed={order === "asc"}
-          onClick={() => setOrder("asc")}
-          className={pill(order === "asc")}
-        >
-          古い順
-        </button>
-        <button
-          type="button"
-          aria-pressed={order === "desc"}
-          onClick={() => setOrder("desc")}
-          className={pill(order === "desc")}
-        >
-          新しい順
-        </button>
+        {skillLevels.map((label) => (
+          <span key={label}>{label}</span>
+        ))}
       </div>
-
-      <ol className="relative mt-10 border-l border-line-strong">
-        {items.map((item) => {
-          // The dot takes the colour of the item's first tag.
-          const dot = tagStyles[item.tags[0]].dot;
-          return (
-            <li
-              key={`${item.date}-${item.text}`}
-              className="relative pb-9 pl-8 last:pb-0"
+      <ul className="space-y-4">
+        {aboutProfile.skills.map((skill) => (
+          <li key={skill.name} className="flex items-center gap-4">
+            <span className="w-24 shrink-0 text-sm leading-6 font-bold text-ink">
+              {skill.name}
+            </span>
+            <span className="sr-only">{skillLevels[skill.level - 1]}</span>
+            <span
+              aria-hidden="true"
+              className="grid h-3 flex-1 grid-cols-4 gap-0.5 overflow-hidden rounded-full"
             >
-              <span
-                aria-hidden="true"
-                className={clsx(
-                  "absolute -left-[5.5px] top-2 size-2.5 rounded-full",
-                  dot,
-                )}
-              />
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <time className="text-sm leading-5 font-bold tracking-[0.35px] text-accent">
-                  {item.date}
-                </time>
-                {item.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className={clsx(
-                      "rounded-full px-3 py-0.5 text-sm leading-5 tracking-[0.3px]",
-                      tagStyles[tag].chip,
-                    )}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <p className="pt-1 text-base leading-8 tracking-[-0.02em] text-ink text-ja">
-                {item.text}
-              </p>
+              {skillLevels.map((label, i) => (
+                <span
+                  key={label}
+                  className={
+                    i < skill.level
+                      ? levelColors[skill.level - 1]
+                      : "bg-accent-soft"
+                  }
+                />
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <ul
+        aria-hidden="true"
+        className="space-y-1.5 pt-4 text-sm leading-5 text-ink-muted sm:hidden"
+      >
+        {skillLevels
+          .map((label, i) => (
+            <li key={label} className="flex items-center gap-1.5">
+              <span className={clsx("size-2 rounded-full", levelColors[i])} />
+              {label}
             </li>
-          );
-        })}
-      </ol>
+          ))
+          .reverse()}
+      </ul>
     </div>
+  );
+}
+
+/** Text with its URLs turned into links. */
+function LinkedText({ children }: { children: string }) {
+  return children.split(/(https?:\/\/\S+)/).map((part, i) =>
+    i % 2 ? (
+      <Link
+        key={part}
+        href={part}
+        external
+        className="break-all underline underline-offset-4 hover:text-accent"
+      >
+        {part}
+      </Link>
+    ) : (
+      part
+    ),
+  );
+}
+
+function TimelineEntry({ item }: { item: TimelineItem }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <li className="relative pb-9 pl-8 last:pb-0">
+      <span
+        aria-hidden="true"
+        className="absolute -left-[5.5px] top-2 size-2.5 rounded-full bg-line-strong ring-4 ring-canvas"
+      />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <time className="text-sm leading-5 font-bold tracking-[0.35px] text-accent">
+          {item.date}
+        </time>
+        {item.tags.map((tag) => (
+          <span
+            key={tag}
+            className="rounded-full border border-accent px-[11px] py-px text-sm leading-5 tracking-[0.3px] text-accent"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+      <p
+        id={`${id}-title`}
+        className="pt-1 text-base leading-8 tracking-[-0.02em] text-ink text-ja"
+      >
+        {item.text}
+      </p>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={`${id}-detail`}
+        aria-describedby={`${id}-title`}
+        onClick={() => setOpen(!open)}
+        className="py-1 text-sm leading-6 font-bold text-accent hover:text-accent-strong"
+      >
+        {open ? "説明を閉じる −" : "説明を読む ＋"}
+      </button>
+      <p
+        id={`${id}-detail`}
+        hidden={!open}
+        className="whitespace-pre-line text-sm leading-6 text-ink-muted text-ja"
+      >
+        <LinkedText>{item.detail}</LinkedText>
+      </p>
+      {item.photos && (
+        <div className="flex gap-2 pt-2">
+          {item.photos.map((photo) => (
+            <img
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              className="aspect-[240/150] w-full min-w-0 max-w-60 flex-1 object-cover"
+            />
+          ))}
+        </div>
+      )}
+    </li>
   );
 }
 
@@ -149,7 +203,7 @@ export default function AboutPage() {
                 <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 pt-6 lg:pt-5">
                   {aboutProfile.belong.map((row) => (
                     <div key={row.term} className="contents">
-                      <dt className="min-w-16 text-sm leading-7 font-bold tracking-[1.8px] text-ink-muted">
+                      <dt className="min-w-16 text-sm leading-7 font-bold tracking-[1.2px] text-ink-muted">
                         {row.term}
                       </dt>
                       <dd className="text-base leading-7 text-ink text-ja">
@@ -171,30 +225,15 @@ export default function AboutPage() {
 
         <div className="mt-20">
           <Block id="strength-title" title="強み">
-            <Text>{aboutProfile.strength}</Text>
+            <div className="space-y-2">
+              {aboutProfile.strength.map((text) => (
+                <Text key={text}>{text}</Text>
+              ))}
+            </div>
           </Block>
 
           <Block id="skills-title" title="スキル">
-            <ul className="grid gap-4 sm:grid-cols-3 lg:gap-6">
-              {aboutProfile.skills.map((skill) => (
-                <li
-                  key={skill.name}
-                  className="rounded-lg border border-line bg-surface p-6"
-                >
-                  <p className="text-2xl leading-8 font-bold text-ink">
-                    {skill.name}
-                  </p>
-                  <p className="pt-3 text-[32px] leading-9 font-bold tracking-[-0.75px] text-accent">
-                    {skill.duration}
-                  </p>
-                  {skill.learning && (
-                    <span className="mt-1 inline-block rounded-full bg-accent-soft px-2 py-1 text-sm leading-5 tracking-[0.3px] text-accent-strong">
-                      学習中
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <SkillChart />
             <p className="pt-8 text-2xl leading-8 font-bold tracking-[1.8px] text-ink-muted">
               ライブラリ
             </p>
@@ -230,15 +269,27 @@ export default function AboutPage() {
             </ul>
           </Block>
 
-          <Block
-            id="timeline-title"
-            title="経歴タイムライン"
-          >
-            <Timeline />
+          <Block id="timeline-title" title="経歴">
+            <ol className="mt-10 border-l border-line-strong">
+              {timeline.map((item) => (
+                <TimelineEntry key={item.text} item={item} />
+              ))}
+            </ol>
           </Block>
 
           <Block id="hobby-title" title="趣味">
             <Text>{aboutProfile.hobby}</Text>
+            <div className="grid max-w-[656px] grid-cols-2 gap-2 pt-4 sm:gap-4 sm:pt-6">
+              {aboutProfile.hobbyPhotos.map((photo) => (
+                <img
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              ))}
+            </div>
           </Block>
 
           <Block id="contact-title" title="連絡先">
