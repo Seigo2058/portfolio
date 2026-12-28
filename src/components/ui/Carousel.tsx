@@ -1,19 +1,13 @@
-import {
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import chevron from "../../assets/icons/chevron.svg";
 import Icon from "./Icon";
 
 /**
- * Cards shown one at a time, moved with the side buttons or by swiping. On
- * phones the buttons sit on top of the card's left and right edges.
+ * Cards shown one at a time, moved with the side buttons or by swiping. The
+ * buttons are centred on the card's left and right borders, halfway down.
  *
- * - `pc="slide"`: still one card at a time. The buttons grow from 1344px, where
- *   there is room for them outside the card.
+ * - `pc="slide"`: still one card at a time, with larger buttons from `lg`.
  * - `pc="grid"`: the cards are laid out side by side (`gridClass`), no buttons.
  */
 export default function Carousel({
@@ -21,16 +15,11 @@ export default function Carousel({
   items,
   pc,
   gridClass,
-  buttonArea,
-  buttonAreaStyle,
 }: {
   label: string;
   items: { key: string; content: ReactNode }[];
   pc: "slide" | "grid";
   gridClass?: string;
-  /** Position of the box whose vertical centre and sides hold the buttons. */
-  buttonArea: string;
-  buttonAreaStyle?: CSSProperties;
 }) {
   const track = useRef<HTMLOListElement>(null);
   const [index, setIndex] = useState(0);
@@ -56,22 +45,22 @@ export default function Carousel({
     }, 120);
   };
 
-  const button = (name: string, next: number, className: string | false) => (
+  const button = (name: string, next: number) => (
     <button
       type="button"
       aria-label={name}
       disabled={next < 0 || next >= items.length}
       onClick={() => show(next)}
       className={clsx(
-        "pointer-events-auto flex size-8 items-center justify-center rounded-full border border-transparent bg-(--main) text-on-accent transition-colors enabled:hover:brightness-95 disabled:border-(--disabled-line) disabled:bg-(--disabled-bg)",
-        className,
+        "pointer-events-auto -mx-4 flex size-8 items-center justify-center rounded-full border border-transparent bg-(--main) text-on-accent transition-colors enabled:hover:brightness-95 disabled:border-(--disabled-line) disabled:bg-(--disabled-bg)",
+        pc === "slide" && "lg:-mx-[22px] lg:size-11",
       )}
     >
       <Icon
         src={chevron}
         className={clsx(
           "size-6",
-          pc === "slide" && "min-[1344px]:size-8",
+          pc === "slide" && "lg:size-8",
           next < index && "rotate-180",
         )}
       />
@@ -102,15 +91,13 @@ export default function Carousel({
         ))}
       </ol>
       <div
-        style={buttonAreaStyle}
         className={clsx(
-          "pointer-events-none absolute flex items-center justify-between",
-          buttonArea,
+          "pointer-events-none absolute inset-0 flex items-center justify-between",
           pc === "grid" && "md:hidden",
         )}
       >
-        {button("前のカード", index - 1, pc === "slide" && "min-[1344px]:size-11")}
-        {button("次のカード", index + 1, pc === "slide" && "min-[1344px]:size-11")}
+        {button("前のカード", index - 1)}
+        {button("次のカード", index + 1)}
       </div>
     </div>
   );

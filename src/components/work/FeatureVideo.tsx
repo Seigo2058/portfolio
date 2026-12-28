@@ -9,9 +9,11 @@ import type { ScreenVideo } from "../../data/works";
 export default function FeatureVideo({
   video,
   title,
+  className,
 }: {
   video: ScreenVideo;
   title: string;
+  className?: string;
 }) {
   const player = useRef<HTMLVideoElement>(null);
   const flash = useRef<number>(undefined);
@@ -45,7 +47,10 @@ export default function FeatureVideo({
       type="button"
       onClick={toggle}
       aria-label={`${title}を${playing ? "停止" : "再生"}`}
-      className="relative block aspect-[720/1566] w-full cursor-pointer overflow-hidden rounded-lg bg-(--tag-bg)"
+      className={clsx(
+        "relative block aspect-[720/1566] w-full cursor-pointer overflow-hidden rounded-lg [--ratio:720/1566]",
+        className,
+      )}
     >
       <video
         ref={player}

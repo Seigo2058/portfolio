@@ -17,6 +17,11 @@
   --color-accent-soft: #e6eee9;
   --color-on-accent: #ffffff;
 
+  /* Skill chart, by level. Level 4 is the accent. */
+  --color-skill-1: #afc2bb;
+  --color-skill-2: #82a194;
+  --color-skill-3: #568070;
+
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Hero "Scroll" cue: the line draws downward, then retracts from the top. */
