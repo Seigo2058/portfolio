@@ -1,4 +1,5 @@
 import ContactList from "../components/ContactList";
+import Affiliation from "../components/ui/Affiliation";
 import { PrimaryButton, ViewWorkButton } from "../components/ui/Button";
 import { WorkThumbnail } from "../components/ui/DeviceMockup";
 import { Container, SplitGrid } from "../components/ui/Layout";
@@ -28,7 +29,7 @@ function Hero() {
               ))}
             </Heading>
             <p className="pt-6 text-base leading-6 text-ink-muted">
-              {profile.affiliation}
+              <Affiliation name={profile.affiliation} />
               <br />
               {profile.laboratory}
             </p>
@@ -60,7 +61,11 @@ function Hero() {
 function Profile() {
   const rows = [
     { term: "Name", value: profile.nameJa, large: true },
-    { term: "Belong to", value: profile.affiliation, large: true },
+    {
+      term: "Belong to",
+      value: <Affiliation name={profile.affiliation} />,
+      large: true,
+    },
     { term: "Job Hunting", value: profile.role, large: true },
     { term: "Skills", value: <TagList items={profile.skills} /> },
     { term: "Strength", value: profile.strengths },

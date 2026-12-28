@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import ContactList from "../components/ContactList";
+import Affiliation from "../components/ui/Affiliation";
 import { ViewWorkButton } from "../components/ui/Button";
 import { Container, SplitGrid } from "../components/ui/Layout";
 import Link from "../components/ui/Link";
@@ -207,7 +208,11 @@ export default function AboutPage() {
                         {row.term}
                       </dt>
                       <dd className="text-base leading-7 text-ink text-ja">
-                        {row.value}
+                        {row.term === "大学" ? (
+                          <Affiliation name={row.value} />
+                        ) : (
+                          row.value
+                        )}
                       </dd>
                     </div>
                   ))}
