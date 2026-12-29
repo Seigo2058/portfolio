@@ -398,10 +398,10 @@ export const works: Work[] = [
       siteUrl: "https://pattomi-tsugaku.vercel.app/",
       githubUrl: "https://github.com/Seigo2058/pattomi-tsugaku",
       overview: {
-        period: "3ヶ月",
+        period: "4ヶ月",
         team: [
           { role: "デザイナー", count: "×2" },
-          { role: "コーダー", count: "×2" },
+          { role: "エンジニア", count: "×2" },
         ],
         role: "企画・技術選定・要件定義・プログラミング",
         tech: [
@@ -419,9 +419,9 @@ export const works: Work[] = [
         ],
       },
       background:
-        "大学生は曜日によって通学時間が違い、変則的な予定も入りやすいため、毎日の通学で使うJRやバスの時間を覚えられません。特に北海道情報大学は本数の限られたバスでの通学が必須なため、バスの時間を確認する必要があります。",
+        "大学生は授業が入るコマによって通学時間が違い、変則的な予定も入りやすいため、毎日の通学で使うJRやバスの時間を全て記憶できません。特に北海道情報大学は本数の限られたバスでの通学が必須なため、授業に合わせて通学時間を確認する必要があります。",
       techReasons:
-        "Webアプリの開発が前提だったため、いくつかのフレームワークを候補に挙げました。開発期間が短いことから、構築が簡単に完了するVercelと相性の良いNext.jsを採用しました。また、Tailwind CSSは、Next.jsのメリットであるServer Componentsと相性が良いため採用しました。",
+        "Webアプリの開発が前提だったため、いくつかのフレームワークを候補に挙げました。開発期間が短いことから、構築が簡単に完了するVercelと、相性の良いNext.jsを採用しました。また、Tailwind CSSは、Next.jsのメリットであるServer Componentsと相性が良いため採用しました。",
       stack: {
         pc: { src: pattoStackPc, width: 792, height: 268 },
         sp: { src: pattoStackSp, width: 342, height: 656 },
@@ -430,39 +430,41 @@ export const works: Work[] = [
       features: [
         {
           title: "時間割からのルート計算",
-          description: "時間割から毎日の通学ルートを計算できます。",
+          description: "時間割を入力すると、自動で毎日の通学時間が計算されます。",
           video: { src: pattoScheduleVideo, poster: pattoSchedulePoster },
         },
         {
           title: "ルートの検索・登録",
-          description: "通学以外のルートを調べて登録できます。",
+          description: "乗り場と行き先の駅や停留所を選択してルートを検索・Myルート登録できます。",
           video: { src: pattoRouteVideo, poster: pattoRoutePoster },
         },
         {
-          title: "時刻表の計算・登録",
-          description: "通学以外の時刻表を計算して登録できます。",
+          title: "時刻表の表示・登録",
+          description: "駅や停留所と路線名を選択して、時刻表を表示・Myルート登録できます。",
           video: { src: pattoTimetableVideo, poster: pattoTimetablePoster },
         },
       ],
       highlights:
-        "既存の乗換アプリでは不便な、時間割に基づいたルート登録を主な機能として実装しました。ホーム画面では、設定した時間割やMyルートを一覧で確認できるようにし、新たに検索する必要をなくしました。",
+        "既存の乗換アプリでは設定することが難しい、時間割に基づいたルート登録を主な機能として実装しました。ホーム画面では、登録した時間割やMyルート・時刻表を一覧で確認できるようにし、新たに検索する必要をなくしました。",
       challenges: [
         {
-          title: "外部APIの対応範囲",
-          text: "全国の交通機関の情報を無料で取得できる外部API、TransitAPIを採用しましたが、情報大近郊の交通機関すべてには対応していませんでした。そこで、駅や時刻表の情報を自力で集めました。",
+          title: "外部API制約への対処",
+          text: "全国の交通機関の情報を無料で取得できる外部API、TransitAPIを採用しましたが、情報大近郊の交通機関すべてには対応していませんでした。そこで、北海道情報大学周辺の駅や停留所・時刻表の情報を自力で集めました。",
         },
         {
-          title: "データの統合とルートの接続",
-          text: "TransitAPIと自力で集めた情報をバックエンド上で統合し、矛盾がない形でルートを接続させるためのロジック設計に苦労しました。",
+          title: "データの統合とルートの表示",
+          text: "TransitAPIと自力で集めた交通情報をバックエンド上で統合し、矛盾がない形でルートを表示させるためのロジック設計に苦労しました。",
         },
       ],
       results: "アプリの完成度から、2026年度のゼミ紹介資料に掲載されました。",
       retrospective: {
         title: "振り返り",
-        text: "短期間の開発だったため、AIに頼りきりな開発になってしまいました。一方で、初めてのアプリ開発で、開発方法を試行錯誤しながら設計することができました。",
+        text: "短期間の開発だったため、AIに頼りきりな開発になってしまいました。一方で、初めてのアプリ開発ながら、開発方法を学びながらNext.jsからデータベースを使っての一連のアプリ開発を学ぶことができました。",
       },
       history: [
-        { date: "2026年4月", text: "制作開始" },
+        { date: "2026年4月", text: "企画→情報収集→要件定義" },
+        { date: "2026年5月", text: "デザイン開始" },
+        { date: "2026年6月", text: "コーディング開始" },
         { date: "2026年7月", text: "完成" },
       ],
     },
