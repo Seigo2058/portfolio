@@ -165,24 +165,42 @@ export type Work = {
 const thumbnails = {
   allerqual: {
     background: allerqualBg,
-    card: { src: allerqualCard, box: { x: 84, y: 44, width: 419, height: 296 } },
-    band: { src: allerqualBand, box: { x: -18, y: 0, width: 876, height: 550 } },
-    bandSp: { src: allerqualBandSp, box: { x: -8, y: -4, width: 384, height: 288 } },
+    card: {
+      src: allerqualCard,
+      box: { x: 84, y: 44, width: 419, height: 296 },
+    },
+    band: {
+      src: allerqualBand,
+      box: { x: -18, y: 0, width: 876, height: 550 },
+    },
+    bandSp: {
+      src: allerqualBandSp,
+      box: { x: -8, y: -4, width: 384, height: 288 },
+    },
   },
   patto: {
     background: pattoBg,
     card: { src: pattoCard, box: { x: 87, y: 44, width: 412.67, height: 298 } },
     band: { src: pattoBand, box: { x: -18, y: 0, width: 876, height: 550 } },
-    bandSp: { src: pattoBandSp, box: { x: -8, y: -4, width: 384, height: 288 } },
+    bandSp: {
+      src: pattoBandSp,
+      box: { x: -8, y: -4, width: 384, height: 288 },
+    },
   },
   higuma: {
     background: higumaBg,
-    card: { src: higumaCard, box: { x: 76, y: 50, width: 435.67, height: 278.67 } },
+    card: {
+      src: higumaCard,
+      box: { x: 76, y: 50, width: 435.67, height: 278.67 },
+    },
     band: { src: higumaBand, box: { x: 0, y: 0, width: 840, height: 538 } },
   },
   ebetsu: {
     background: ebetsuBg,
-    card: { src: ebetsuCard, box: { x: 76, y: 50, width: 435.67, height: 278.67 } },
+    card: {
+      src: ebetsuCard,
+      box: { x: 76, y: 50, width: 435.67, height: 278.67 },
+    },
     band: { src: ebetsuBand, box: { x: 0, y: 0, width: 840, height: 538 } },
   },
 };
@@ -207,7 +225,10 @@ export const works: Work[] = [
       disabledBg: "#f8ebdd",
       disabledLine: "#efdcc5",
     },
-    thumbnail: thumbnail("allerqual", "ALLERQUAL の撮影画面・ホーム画面・料理詳細画面"),
+    thumbnail: thumbnail(
+      "allerqual",
+      "ALLERQUAL の撮影画面・ホーム画面・料理詳細画面",
+    ),
     featureRatio: "350 / 720",
     detail: {
       lead: "タイの大学(RMUTT)と北海道情報大学の「国際コラボレーションワークショップ」に参加し、Webサイト開発チームで制作しました。\n宗教・食物アレルギー対応で海外の料理がカメラで簡単に確認できるWebアプリです。",
@@ -367,7 +388,10 @@ export const works: Work[] = [
       disabledBg: "#e3eade",
       disabledLine: "#d4dfcb",
     },
-    thumbnail: thumbnail("patto", "パッと見通学 の時間割画面・ホーム画面・時刻表画面"),
+    thumbnail: thumbnail(
+      "patto",
+      "パッと見通学 の時間割画面・ホーム画面・時刻表画面",
+    ),
     featureRatio: "350 / 760",
     detail: {
       lead: "大学の授業で制作したWebアプリ",
@@ -432,8 +456,7 @@ export const works: Work[] = [
           text: "TransitAPIと自力で集めた情報をバックエンド上で統合し、矛盾がない形でルートを接続させるためのロジック設計に苦労しました。",
         },
       ],
-      results:
-        "アプリの完成度から、2026年度のゼミ紹介資料に掲載されました。",
+      results: "アプリの完成度から、2026年度のゼミ紹介資料に掲載されました。",
       retrospective: {
         title: "振り返り",
         text: "短期間の開発だったため、AIに頼りきりな開発になってしまいました。一方で、初めてのアプリ開発で、開発方法を試行錯誤しながら設計することができました。",
@@ -534,7 +557,8 @@ export const works: Work[] = [
           text: "技術面では、p5.jsのアニメーションを思い通りに発火させ、スムーズな動作を実現することに苦労しました。特に、アニメーションの発火位置やスクロールする長さの調整が難しい部分でした。",
         },
       ],
-      results: "北海道情報大学Webデザインコンテスト2026で優秀賞を受賞しました。",
+      results:
+        "北海道情報大学Webデザインコンテスト2026で優秀賞を受賞しました。",
       retrospective: {
         title: "振り返りと今後の改善点",
         text: "ヒグマに関する膨大な資料を集約し、イラストを交えた読みやすい構成にできました。一方で、UI・UXの面でのわかりやすさや操作感には、まだ完成度を高められる部分が多いと感じています。今後は、完了していないレスポンシブ・スマホ版への対応と、さらに詳しく解説する子ページの開発を進めたいです。",
@@ -550,7 +574,7 @@ export const works: Work[] = [
     slug: "ebetsu",
     title: "野鳥と暮らす街、江別",
     summary:
-      "野鳥が好きな人のために江別市への移住を提案するWebサイト。独自に撮影した野鳥の写真を使用し、なぜ江別市なのかを多角的に解説する。",
+      "野鳥が好きな人のために江別市への移住を提案するWebサイト。独自に撮影した野鳥の写真を使用し、なぜ江別市なのかを多面的に解説する。",
     tags: ["HTML", "CSS", "JavaScript", "GSAP", "Slick.js"],
     theme: {
       main: "#50772e",
