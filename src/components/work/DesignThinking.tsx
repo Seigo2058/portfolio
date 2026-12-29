@@ -44,7 +44,7 @@ export default function DesignThinking({ steps }: { steps: ProcessStep[] }) {
                   {step.title}
                 </h3>
               </div>
-              <p className="pt-2 text-base leading-7 text-ink-muted text-ja">
+              <p className="pt-2 text-base leading-7 text-ink-muted">
                 {step.text}
               </p>
             </div>

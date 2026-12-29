@@ -92,7 +92,7 @@ function Profile() {
                 <div key={row.term} className="pt-8 first:pt-0 lg:pt-4">
                   <dt className={labelStyle}>{row.term}</dt>
                   <dd
-                    className={`pt-4 text-base leading-9 text-ink text-ja lg:pt-2 ${row.large ? "lg:text-xl lg:leading-9" : ""}`}
+                    className={`pt-4 text-base leading-9 text-ink lg:pt-2 ${row.large ? "lg:text-xl lg:leading-9" : ""}`}
                   >
                     {row.value}
                   </dd>
@@ -135,7 +135,7 @@ function WorkFeature({ work, index }: { work: Work; index: number }) {
             <Heading level={3} className="pt-4 tracking-[-0.75px]">
               {work.title}
             </Heading>
-            <p className="pt-4 text-base leading-8 text-ink-muted text-ja lg:min-h-20">
+            <p className="pt-4 text-base leading-8 text-ink-muted lg:min-h-20">
               {work.summary}
             </p>
             <TagList items={work.tags} tone="theme" className="pt-6" />

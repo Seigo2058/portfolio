@@ -59,12 +59,9 @@
   }
 }
 
-/* Japanese wrapping. Body text breaks anywhere the language allows, so lines
-   fill their width; headings break only between phrases. */
-@utility text-ja {
-  text-wrap: pretty;
-}
-
+/* Japanese headings break between phrases where the browser supports it.
+   Body text takes no text-wrap: pretty: Safari reflows the whole paragraph
+   for it, which leaves a wide gap on the right of every line. */
 @utility text-ja-heading {
   word-break: auto-phrase;
   text-wrap: pretty;
