@@ -1,5 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap');
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap");
+/* Half-width Japanese punctuation (YakuHanJP). It holds those glyphs only, so it
+   goes first in --font-sans and other characters fall through to LINE Seed JP. */
+@import url("https://cdn.jsdelivr.net/npm/yakuhanjp@5.0.0/dist/css/yakuhanjp.css");
+@import "tailwindcss";
 
 /* Every hover: and group-hover: effect plays on hover with a mouse, and while
    the finger is down on a touch screen. */
@@ -18,7 +21,7 @@
 
 /* Design tokens: off-white canvas, ink neutrals, one deep-green accent. */
 @theme {
-  --font-sans: 'LINE Seed JP', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: YakuHanJP, "LINE Seed JP", ui-sans-serif, system-ui, sans-serif;
 
   --color-canvas: #fcfcfc;
   --color-surface: #ffffff;
@@ -42,22 +45,39 @@
   /* Hero "Scroll" cue: the line draws downward, then retracts from the top. */
   --animate-scroll-line: scroll-line 2.4s var(--ease-calm) infinite;
   @keyframes scroll-line {
-    0% { transform: scaleY(0); transform-origin: top; }
-    50% { transform: scaleY(1); transform-origin: top; }
-    50.01% { transform: scaleY(1); transform-origin: bottom; }
-    100% { transform: scaleY(0); transform-origin: bottom; }
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    50.01% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
   }
 
   /* Phone menu panel: drops down from behind the header. */
   --animate-menu-down: menu-down 0.4s var(--ease-calm);
   @keyframes menu-down {
-    from { transform: translateY(-100%); }
+    from {
+      transform: translateY(-100%);
+    }
   }
 
   /* Its text follows, each row floating down a moment after the one above. */
   --animate-menu-item: menu-item 0.5s var(--ease-calm) backwards;
   @keyframes menu-item {
-    from { opacity: 0; transform: translateY(-1rem); }
+    from {
+      opacity: 0;
+      transform: translateY(-1rem);
+    }
   }
 }
 
@@ -99,14 +119,26 @@
     opacity 0.8s var(--ease-calm),
     transform 0.8s var(--ease-calm);
 }
-.reveal[data-delay='1'] { transition-delay: 0.08s; }
-.reveal[data-delay='2'] { transition-delay: 0.16s; }
-.reveal[data-delay='3'] { transition-delay: 0.24s; }
-.reveal[data-visible='true'] {
+.reveal[data-delay="1"] {
+  transition-delay: 0.08s;
+}
+.reveal[data-delay="2"] {
+  transition-delay: 0.16s;
+}
+.reveal[data-delay="3"] {
+  transition-delay: 0.24s;
+}
+.reveal[data-visible="true"] {
   opacity: 1;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
