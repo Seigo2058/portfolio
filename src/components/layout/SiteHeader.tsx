@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import closeIcon from "../../assets/icons/close.svg";
 import githubIcon from "../../assets/icons/footer-github.svg";
-import menuChevron from "../../assets/icons/menu-chevron.svg";
 import menuFacebook from "../../assets/icons/menu-facebook.svg";
 import menuIcon from "../../assets/icons/menu.svg";
 import { profile } from "../../data/profile";
@@ -11,16 +10,30 @@ import { Container } from "../ui/Layout";
 import Link from "../ui/Link";
 
 const pages = [
-  { label: "Works", caption: "作品一覧", href: paths.works },
-  { label: "About me", caption: "自己紹介・経歴", href: paths.aboutMe },
+  { label: "Works", href: paths.works },
+  { label: "About me", href: paths.aboutMe },
 ];
+
+const menuPages = [{ label: "Home", href: paths.home }, ...pages];
 
 const socials = [
-  { label: "GitHub", href: profile.github, icon: githubIcon, tone: "text-ink-muted" },
-  { label: "Facebook", href: profile.facebook, icon: menuFacebook, tone: "text-ink" },
+  { label: "Facebook", href: profile.facebook, icon: menuFacebook, size: "size-4" },
+  {
+    label: "GitHub",
+    href: profile.github,
+    icon: githubIcon,
+    size: "size-[18px]",
+    tracking: "tracking-[0.4px]",
+  },
 ];
 
-/** Full-screen menu under the header, on phones only. */
+/** Start of each menu row's entrance, while the panel is still dropping. */
+const rowDelay = (row: number) => ({ animationDelay: `${120 + row * 80}ms` });
+
+/**
+ * Menu panel under the header, on phones only. The rest of the screen is a
+ * light veil over the page; tapping it closes the menu.
+ */
 function MobileMenu({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     // Keep scrolling and focus out of the page behind the menu.
@@ -50,45 +63,51 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
   return (
     <div
       id="mobile-menu"
-      className="fixed inset-0 z-30 flex animate-menu-in flex-col overflow-y-auto bg-canvas pt-16 md:hidden"
+      className="fixed inset-0 z-30 flex flex-col overflow-y-auto pt-16 md:hidden"
     >
-      <nav aria-label="メイン" className="px-6 pt-4">
-        <ul>
-          {pages.map((page) => (
-            <li key={page.label} className="border-b border-[#e6e8e6]">
-              <Link
-                href={page.href}
-                onClick={onClose}
-                className="flex min-h-[107px] items-center justify-between py-5"
+      <div className="shrink-0 animate-menu-down border-b border-line bg-canvas motion-reduce:animate-none">
+        <nav aria-label="メイン" className="px-6">
+          <ul>
+            {menuPages.map((page, row) => (
+              <li
+                key={page.label}
+                className="animate-menu-item motion-reduce:animate-none"
+                style={rowDelay(row)}
               >
-                <span>
-                  <span className="block text-[32px] leading-10 font-bold text-ink">
-                    {page.label}
-                  </span>
-                  <span className="block pt-2 text-[13px] leading-5 text-ink-muted">
-                    {page.caption}
-                  </span>
-                </span>
-                <Icon src={menuChevron} className="size-6 text-accent" />
+                <Link
+                  href={page.href}
+                  onClick={onClose}
+                  className="flex justify-end py-2 text-[32px] leading-10 font-bold tracking-[-1px] text-ink transition-colors hover:text-accent"
+                >
+                  {page.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ul
+          className="flex animate-menu-item justify-end gap-3.5 px-6 pt-4 pb-6 motion-reduce:animate-none"
+          style={rowDelay(menuPages.length)}
+        >
+          {socials.map((item) => (
+            <li key={item.label}>
+              <Link
+                href={item.href}
+                external
+                className={`flex items-center gap-2 text-sm leading-6 font-bold text-ink-muted transition-colors hover:text-ink ${item.tracking ?? ""}`}
+              >
+                <Icon src={item.icon} className={item.size} />
+                {item.label}
               </Link>
             </li>
           ))}
         </ul>
-      </nav>
-      <ul className="mt-auto grid grid-cols-2 gap-3.5 px-6 pb-10 pt-10">
-        {socials.map((item) => (
-          <li key={item.label}>
-            <Link
-              href={item.href}
-              external
-              className="flex h-12 items-center justify-center gap-2 rounded-full border border-[#d9ddd9] bg-surface text-sm leading-5 font-bold text-ink transition-colors hover:border-ink"
-            >
-              <Icon src={item.icon} className={`size-4 ${item.tone}`} />
-              {item.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      </div>
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className="flex-1 bg-surface/50 backdrop-blur-[2px]"
+      />
     </div>
   );
 }
@@ -99,7 +118,9 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-40 border-b ${open ? "border-transparent bg-canvas" : "border-line bg-canvas/85 backdrop-blur-md"}`}
+      >
         <Container className="flex h-[63px] items-center justify-between max-md:pr-3">
           <Link
             href={paths.home}

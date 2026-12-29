@@ -8,3 +8,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <App />
   </React.StrictMode>,
 )
+
+// iOS Safari applies :active only when the page listens for touches.
+document.addEventListener('touchstart', () => {}, { passive: true })
