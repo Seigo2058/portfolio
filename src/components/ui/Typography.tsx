@@ -45,7 +45,7 @@ export function Heading({
 
 /** Running text: 16px on 36px lines. */
 export function Text({ children }: { children: ReactNode }) {
-  return <p className="text-base leading-9 text-ink text-ja">{children}</p>;
+  return <p className="text-base leading-9 text-ink">{children}</p>;
 }
 
 /** Small bold label in spaced capitals. */

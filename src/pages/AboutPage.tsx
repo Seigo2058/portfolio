@@ -149,7 +149,7 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
       </div>
       <p
         id={`${id}-title`}
-        className="pt-1 text-base leading-8 tracking-[-0.02em] text-ink text-ja"
+        className="pt-1 text-base leading-8 tracking-[-0.02em] text-ink"
       >
         {item.text}
       </p>
@@ -166,7 +166,7 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
       <p
         id={`${id}-detail`}
         hidden={!open}
-        className="whitespace-pre-line text-sm leading-6 text-ink-muted text-ja"
+        className="whitespace-pre-line text-sm leading-6 text-ink-muted"
       >
         <LinkedText>{item.detail}</LinkedText>
       </p>
@@ -198,7 +198,7 @@ export default function AboutPage() {
                 <Heading level={1} size="name">
                   {profile.nameJa}
                 </Heading>
-                <p className="pt-4 text-base leading-7 font-bold text-accent text-ja lg:pt-8">
+                <p className="pt-4 text-base leading-7 font-bold text-accent lg:pt-8">
                   {aboutProfile.title}
                 </p>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 pt-6 lg:pt-5">
@@ -207,7 +207,7 @@ export default function AboutPage() {
                       <dt className="min-w-16 text-sm leading-7 font-bold tracking-[1.2px] text-ink-muted">
                         {row.term}
                       </dt>
-                      <dd className="text-base leading-7 text-ink text-ja">
+                      <dd className="text-base leading-7 text-ink">
                         {row.term === "大学" ? (
                           <Affiliation name={row.value} />
                         ) : (
@@ -266,7 +266,7 @@ export default function AboutPage() {
                   <span className="shrink-0 text-sm leading-5 font-bold tracking-[0.35px] text-accent sm:w-36">
                     {award.date}
                   </span>
-                  <span className="text-base leading-7 text-ink text-ja">
+                  <span className="text-base leading-7 text-ink">
                     {award.text}
                   </span>
                 </li>
