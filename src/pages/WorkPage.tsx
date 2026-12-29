@@ -45,7 +45,7 @@ function DetailSection({
               {title}
             </Heading>
             {subtitle && (
-              <p className="pt-2 text-sm leading-6 text-ink-muted text-ja">
+              <p className="pt-2 text-sm leading-6 text-ink-muted">
                 {subtitle}
               </p>
             )}
@@ -80,7 +80,7 @@ function Blocks({
           >
             {item.title}
           </p>
-          <p className="pt-1.5 text-base leading-7 text-ink-muted text-ja">
+          <p className="pt-1.5 text-base leading-7 text-ink-muted">
             {item.text}
           </p>
         </li>
@@ -112,7 +112,7 @@ function Overview({ work }: { work: Work }) {
             <dt className="text-ink-muted">制作期間</dt>
             <dd>{overview.period}</dd>
             <dt className="text-ink-muted">私の担当</dt>
-            <dd className="text-ja">{overview.role}</dd>
+            <dd>{overview.role}</dd>
             <dt className="text-ink-muted">開発人数</dt>
             <dd>
               <ul className="space-y-2">
@@ -236,7 +236,7 @@ function FeatureCard({
         <h3 className="pt-2 text-2xl leading-8 font-bold text-ink text-ja-heading">
           {feature.title}
         </h3>
-        <p className="pt-2 text-base leading-6 text-ink-muted text-ja">
+        <p className="pt-2 text-base leading-6 text-ink-muted">
           {feature.description}
         </p>
       </div>
@@ -353,7 +353,7 @@ export default function WorkPage({ work }: { work: Work }) {
               </Heading>
               <SiteButtons work={work} className="max-lg:hidden" />
             </div>
-            <p className="pb-14 pt-4 text-base leading-7 whitespace-pre-line text-ink-muted text-ja lg:pb-12">
+            <p className="pb-14 pt-4 text-base leading-7 whitespace-pre-line text-ink-muted lg:pb-12">
               {detail.lead}
             </p>
           </Reveal>
