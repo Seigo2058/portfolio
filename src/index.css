@@ -1,6 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap');
 @import 'tailwindcss';
 
+/* Every hover: and group-hover: effect plays on hover with a mouse, and while
+   the finger is down on a touch screen. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  @media (hover: none) {
+    &:active {
+      @slot;
+    }
+  }
+}
+
 /* Design tokens: off-white canvas, ink neutrals, one deep-green accent. */
 @theme {
   --font-sans: 'LINE Seed JP', ui-sans-serif, system-ui, sans-serif;
@@ -33,9 +48,16 @@
     100% { transform: scaleY(0); transform-origin: bottom; }
   }
 
-  --animate-menu-in: menu-in 0.25s var(--ease-calm);
-  @keyframes menu-in {
-    from { opacity: 0; }
+  /* Phone menu panel: drops down from behind the header. */
+  --animate-menu-down: menu-down 0.4s var(--ease-calm);
+  @keyframes menu-down {
+    from { transform: translateY(-100%); }
+  }
+
+  /* Its text follows, each row floating down a moment after the one above. */
+  --animate-menu-item: menu-item 0.5s var(--ease-calm) backwards;
+  @keyframes menu-item {
+    from { opacity: 0; transform: translateY(-1rem); }
   }
 }
 
@@ -44,6 +66,8 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
+    /* The press states above replace the browser's grey tap box. */
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply bg-canvas text-ink font-sans antialiased;
