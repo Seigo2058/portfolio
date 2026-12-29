@@ -183,6 +183,17 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
           ))}
         </div>
       )}
+      {item.slides && (
+        <div className="pt-2">
+          <iframe
+            src={item.slides.src}
+            title={item.slides.title}
+            loading="lazy"
+            allowFullScreen
+            className="block aspect-video w-full max-w-[488px] border-0 bg-accent-soft"
+          />
+        </div>
+      )}
     </li>
   );
 }
