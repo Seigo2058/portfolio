@@ -125,7 +125,7 @@ export default function SiteHeader() {
           <Link
             href={paths.home}
             onClick={close}
-            aria-label={`${profile.siteName} トップページ`}
+            aria-label={`${profile.siteName}トップページ`}
             className="text-base leading-6 font-bold tracking-[0.4px] text-ink"
           >
             {profile.siteName}
