@@ -385,7 +385,11 @@ export default function WorkPage({ work }: { work: Work }) {
           </DetailSection>
         )}
         <DetailSection id="tech-reasons-title" title="技術選定の理由">
-          <Text>{detail.techReasons}</Text>
+          <div className="space-y-2">
+            {detail.techReasons.split("\n").map((paragraph) => (
+              <Text key={paragraph}>{paragraph}</Text>
+            ))}
+          </div>
           <StackDiagram stack={detail.stack} />
         </DetailSection>
         <Features work={work} />
