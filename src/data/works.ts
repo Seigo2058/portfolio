@@ -227,7 +227,7 @@ export const works: Work[] = [
     },
     thumbnail: thumbnail(
       "allerqual",
-      "ALLERQUAL の撮影画面・ホーム画面・料理詳細画面",
+      "ALLERQUALの撮影画面・ホーム画面・料理詳細画面",
     ),
     featureRatio: "350 / 720",
     detail: {
@@ -326,7 +326,7 @@ export const works: Work[] = [
             "現地の言語で書かれたメニュー表や看板を、アプリ内のカメラ機能で撮影します。",
           image: {
             src: allerqualCapture,
-            alt: "ALLERQUAL の撮影画面",
+            alt: "ALLERQUALの撮影画面",
             crop: { height: 106.14, top: -4.42 },
           },
         },
@@ -336,7 +336,7 @@ export const works: Work[] = [
             "自分が持つアレルギー・宗教上の理由で食べられない食材を選択できます。",
           image: {
             src: allerqualAllergies,
-            alt: "ALLERQUAL のアレルギー選択画面",
+            alt: "ALLERQUALのアレルギー選択画面",
             crop: { height: 287.72, top: -4.41 },
           },
         },
@@ -346,7 +346,7 @@ export const works: Work[] = [
             "画像から料理名を判別したあと、料理の詳細を閲覧できます。",
           image: {
             src: allerqualDetail,
-            alt: "ALLERQUAL の料理詳細画面",
+            alt: "ALLERQUALの料理詳細画面",
             crop: { height: 106.89, top: -4.48 },
           },
         },
@@ -421,7 +421,7 @@ export const works: Work[] = [
       background:
         "大学生は授業が入るコマによって通学時間が違い、変則的な予定も入りやすいため、毎日の通学で使うJRやバスの時間を全て記憶できません。特に北海道情報大学は、本数の限られたバスでの通学が必須なため、授業に合わせて通学時間を確認する必要があります。",
       techReasons:
-        "Webアプリの開発が前提だったため、いくつかのフレームワークを候補に挙げました。開発期間が短いことから、構築が簡単に完了するVercelと、相性の良いNext.jsを採用しました。また、Tailwind CSSは、Next.jsのメリットであるServer Componentsと相性が良いため採用しました。\nまた、TransitAPI が大学近郊の一部の交通機関に対応していないため、自力で集めた時刻表や停留所のデータを置く場所が必要でした。開発期間が短かったことから、サーバー側のAPIを作らずにブラウザから直接データを読み込める Cloud Firestore を採用しました。",
+        "Webアプリの開発が前提だったため、いくつかのフレームワークを候補に挙げました。開発期間が短いことから、構築が簡単に完了するVercelと、相性の良いNext.jsを採用しました。また、Tailwind CSSは、Next.jsのメリットであるServer Componentsと相性が良いため採用しました。\nまた、TransitAPIが大学近郊の一部の交通機関に対応していないため、自力で集めた時刻表や停留所のデータを置く場所が必要でした。開発期間が短かったことから、サーバー側のAPIを作らずにブラウザから直接データを読み込めるCloud Firestoreを採用しました。",
       stack: {
         pc: { src: pattoStackPc, width: 792, height: 268 },
         sp: { src: pattoStackSp, width: 342, height: 656 },
