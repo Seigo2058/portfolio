@@ -2,9 +2,11 @@
 
 採用担当者やエンジニアの方に、吉永 誠悟の経歴と、制作した4作品の背景・技術選定・課題解決を伝えるポートフォリオサイトです。
 
-- デモURL: https://portfolio-beta-gold-4t2jjvy782.vercel.app
+- デモURL: 準備中
 
-<p align="center"><img src="https://raw.githubusercontent.com/Seigo2058/portfolio/main/src/assets/works/thumbs/allerqual-card.webp" alt="ALLERQUAL" width="410"> <img src="https://raw.githubusercontent.com/Seigo2058/portfolio/main/src/assets/works/thumbs/patto-card.webp" alt="パッと見通学" width="410"> <img src="https://raw.githubusercontent.com/Seigo2058/portfolio/main/src/assets/works/thumbs/higuma-card.webp" alt="となりのデカくて不器用なヤツ" width="410"> <img src="https://raw.githubusercontent.com/Seigo2058/portfolio/main/src/assets/works/thumbs/ebetsu-card.webp" alt="野鳥と暮らす街、江別" width="410"></p>
+<p align="center">
+  <img src="docs/screenshots/portfolio-home.jpg" alt="Home" width="820">
+</p>
 
 ## 概要・背景
 
