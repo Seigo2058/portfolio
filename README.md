@@ -2,7 +2,7 @@
 
 採用担当者やエンジニアの方に、吉永 誠悟の経歴と、制作した4作品の背景・技術選定・課題解決を伝えるポートフォリオサイトです。
 
-- デモURL: 準備中
+- デモURL: https://seigo-yoshinaga.dev
 
 <p align="center">
   <img src="docs/screenshots/portfolio-home.jpg" alt="Home" width="820">
