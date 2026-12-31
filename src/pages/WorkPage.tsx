@@ -401,6 +401,17 @@ export default function WorkPage({ work }: { work: Work }) {
             <Blocks items={detail.challenges} />
           </DetailSection>
         )}
+        {detail.presentation && (
+          <DetailSection id="presentation-title" title="最終プレゼン">
+            <iframe
+              src={detail.presentation.src}
+              title={detail.presentation.title}
+              loading="lazy"
+              allowFullScreen
+              className="block aspect-video w-full rounded-lg border-0 bg-surface"
+            />
+          </DetailSection>
+        )}
         {detail.results && (
           <DetailSection id="results-title" title="成果・反応">
             <Text>{detail.results}</Text>
