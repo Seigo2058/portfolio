@@ -100,6 +100,8 @@ export type WorkDetail = {
   features: WorkFeature[];
   highlights: string;
   challenges?: { title: string; text: string }[];
+  /** Embed URL of the final presentation deck. */
+  presentation?: { src: string; title: string };
   results?: string;
   retrospective?: { title: string; text: string };
   history: { date: string; text: string }[];
@@ -660,6 +662,10 @@ export const works: Work[] = [
           text: "Slick.jsでスライドショーのアニメーションを作成しましたが、最初はまったく意図した動作にならず、修正に苦労しました。中心の写真が大きくなり、左から右へ野鳥の写真が順番に流れるアニメーションがスムーズに動作するようコードを調整しました。",
         },
       ],
+      presentation: {
+        src: "https://www.canva.com/design/DAHfNdozbUQ/M_ywvJDj4Y1chGbFsqfosQ/view?embed",
+        title: "野鳥と暮らす街、江別の最終プレゼン資料",
+      },
       retrospective: {
         title: "振り返り",
         text: "江別市の職員さんから「江別市の現状」を聞き、実際に効果が見込めるアイデアをサイトに落とし込む過程を初めて経験しました。ただ単に、見た目を作ってコードに起こすだけでなく、ペルソナに沿ったデザイン、動線設計を考える過程がやりがいがあって面白かったです。",

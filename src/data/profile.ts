@@ -203,7 +203,7 @@ export const timeline: TimelineItem[] = [
     detail:
       "「学生チャレンジプログラム」でピッチコンテストに出場しました。今まで行ってきたプロジェクトを5分に短くまとめてプレゼン資料を作成し、観客に向けて説明しました。",
     slides: {
-      src: "https://embed.figma.com/slides/doNPVZJecLn6GVgTY8uXKF/%E6%B1%9F%E5%88%A5%E3%82%B2%E3%83%BC%E3%83%A0%E9%96%8B%E7%99%BA_%E3%83%94%E3%83%83%E3%83%81%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88?node-id=83-631&embed-host=share",
+      src: "https://www.canva.com/design/DAHfN5eIV5k/-woN6XOoS7m90gxlCwiXzQ/view?embed",
       title: "江別ゲーム開発のピッチコンテスト発表スライド",
     },
   },
